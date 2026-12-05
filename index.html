@@ -2,1826 +2,1571 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>e semesta — Portal Lomba & Partner Tim UIN Jakarta</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#383838" />
+  <title>e-Semesta — Portal Lomba &amp; Pencarian Rekan Tim</title>
   <style>
     :root {
-      --bg: #f6f8fb;
-      --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --border: #e2e8f0;
-      --text: #1e293b;
-      --text-muted: #64748b;
-      --primary: #0f4c81;
-      --primary-hover: #0b3b66;
-      --primary-soft: #e8f1fa;
-      --accent: #0ea5a4;
-      --accent-soft: #e6f7f7;
-      --success: #15803d;
-      --success-soft: #dcfce7;
-      --warning: #b45309;
-      --warning-soft: #fef3c7;
-      --danger: #b91c1c;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --primary: #1DA1F2;
+      --primary-hover: #1684C8;
+      --primary-soft: #E8F5FE;
+      --dark: #383838;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --text: #111827;
+      --body: #374151;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --grey: #8E8E93;
+      --orange: #F97316;
+      --red-bg: #FEE2E2;
+      --red: #DC2626;
+      --green-bg: #ECFDF5;
+      --green: #047857;
     }
 
-    * {
-      box-sizing: border-box;
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       margin: 0;
       padding: 0;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
+    button, input, textarea, select { font-family: inherit; }
+    button { cursor: pointer; border: none; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: 14px;
+    /* Toast */
+    .toast-host {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      max-width: calc(100vw - 24px);
+    }
+    .toast-pill {
+      background: #FFF;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
     }
 
-    .hidden { display: none !important; }
-
-    /* ========== LOGIN SCREEN ========== */
-    .auth-wrapper {
+    /* Login */
+    .auth-wrap {
       min-height: 100vh;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
-      background: radial-gradient(circle at top right, #e8f1fa 0%, #f6f8fb 55%, #e6f7f7 100%);
+      background: var(--bg);
     }
-
     .auth-card {
       width: 100%;
-      max-width: 440px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      max-width: 420px;
+      background: #FFF;
       border-radius: 20px;
-      padding: 32px 28px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--primary-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
       overflow: hidden;
-      flex-shrink: 0;
     }
-
-    .brand-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 4px;
-    }
-
-    .brand-title {
-      font-size: 20px;
+    .auth-body { padding: 34px 30px 24px; }
+    .auth-logo { display: flex; justify-content: center; margin-bottom: 12px; }
+    .auth-title {
+      font-size: 21px;
       font-weight: 800;
-      color: var(--primary);
-      letter-spacing: -0.02em;
+      text-align: center;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+      color: #000;
     }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
+    .auth-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      margin: 0 0 24px;
     }
-
-    .role-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--surface-soft);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-    }
-
-    .role-tab {
-      border: none;
-      background: transparent;
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .role-tab.active {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .input {
+    .auth-field { margin-bottom: 18px; }
+    .auth-field.pw { margin-bottom: 8px; }
+    .auth-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .auth-inp-wrap { position: relative; display: flex; align-items: center; }
+    .auth-inp {
       width: 100%;
-      padding: 11px 13px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
+      border: none;
+      border-bottom: 1.5px solid #D1D5DB;
+      border-radius: 0;
+      background: transparent;
+      padding: 6px 32px 7px 0;
+      font-size: 14px;
       color: var(--text);
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
-
-    .input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    .auth-inp:focus { border-bottom-color: var(--primary); }
+    .eye-btn {
+      position: absolute;
+      right: 0;
+      bottom: 5px;
+      color: var(--muted);
+      padding: 3px;
+      display: inline-flex;
     }
-
-    .hint-text {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 5px;
+    .forgot-row { text-align: left; margin-bottom: 18px; }
+    .forgot-link { font-size: 12px; font-weight: 500; color: var(--primary); }
+    .auth-err { font-size: 12.5px; font-weight: 600; color: var(--red); margin-bottom: 12px; }
+    .auth-div { width: 100%; height: 1px; background: var(--border); }
+    .auth-switch {
+      width: 100%;
+      padding: 18px 16px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+      background: #FFF;
     }
+    .auth-switch:hover { background: #F8FCFF; }
 
-    .error-text {
-      font-size: 12px;
-      color: var(--danger);
-      margin-top: 6px;
-      font-weight: 500;
-    }
-
-    .btn {
+    /* Buttons */
+    .btn-primary, .btn-grey, .btn-soft {
+      width: 100%;
+      height: 44px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-      text-decoration: none;
+      padding: 0 18px;
+      gap: 6px;
     }
+    .btn-primary { background: var(--primary); color: #FFF; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-grey { background: var(--grey); color: #FFF; }
+    .btn-soft { background: #EEF0F3; color: var(--body); font-weight: 600; height: 40px; }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-accent:hover {
-      background: #0d908f;
-    }
-
-    .btn-outline {
-      background: #fff;
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn-outline:hover {
-      background: var(--surface-soft);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-muted);
-    }
-
-    .btn-ghost:hover {
-      background: var(--surface-soft);
-      color: var(--text);
-    }
-
-    .btn-block {
-      width: 100%;
-    }
-
-    /* ========== NAVBAR ========== */
+    /* Navbar & 3-Item Popover */
+    .shell { min-height: 100vh; width: 100%; max-width: 100%; background: var(--bg); }
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      z-index: 50;
+      width: 100%;
+      background: var(--dark);
+      color: #FFF;
+      padding-top: env(safe-area-inset-top);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
     }
-
-    .navbar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 12px 20px;
+    .nav-inner {
+      height: 58px;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      min-width: 0;
-    }
-
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .nav-brand .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-    }
-
-    .nav-brand span {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: -0.02em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-link {
-      border: none;
-      background: transparent;
-      padding: 8px 13px;
-      border-radius: 9px;
-      font-weight: 600;
-      font-size: 14px;
-      color: var(--text-muted);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: 0.15s;
-    }
-
-    .nav-link:hover {
-      background: var(--surface-soft);
-      color: var(--text);
-    }
-
-    .nav-link.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      position: relative;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .icon-btn:hover {
-      background: var(--surface-soft);
-    }
-
-    .notif-badge {
-      position: absolute;
-      top: -4px;
-      right: -4px;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: #ef4444;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .profile-pill {
-      display: flex;
-      align-items: center;
+      padding: 0 14px;
       gap: 8px;
-      padding: 5px 10px 5px 6px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: #fff;
-      cursor: pointer;
     }
-
-    .profile-pill:hover {
-      background: var(--surface-soft);
-    }
-
-    .avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-size: 12px;
+    .nav-side { width: 44px; flex-shrink: 0; display: flex; align-items: center; }
+    .nav-side.right { justify-content: flex-end; }
+    .nav-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 17px;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .profile-meta {
-      text-align: left;
-      line-height: 1.2;
-    }
-
-    .profile-name {
-      font-size: 13px;
-      font-weight: 700;
-      max-width: 130px;
+      text-align: center;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
     }
-
-    .profile-role {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .dropdown-panel {
-      position: absolute;
-      top: 48px;
-      right: 0;
-      width: 320px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: var(--shadow-md);
-      z-index: 60;
-      overflow: hidden;
-    }
-
-    .dropdown-header {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 700;
-      font-size: 13px;
-    }
-
-    .notif-list {
-      max-height: 300px;
-      overflow-y: auto;
-    }
-
-    .notif-item {
-      padding: 12px 14px;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 13px;
-    }
-
-    .notif-item.unread {
-      background: #f8fbff;
-    }
-
-    .notif-time {
-      display: block;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    /* Mobile nav bar */
-    .mobile-nav {
-      display: none;
-      border-top: 1px solid var(--border);
-      padding: 8px 14px;
-      gap: 6px;
-      overflow-x: auto;
-      background: #fff;
-    }
-
-    /* ========== MAIN CONTAINER ========== */
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 24px 20px 64px;
-    }
-
-    .hero-banner {
-      background: linear-gradient(135deg, #0f4c81 0%, #1565a8 60%, #0ea5a4 100%);
-      color: #fff;
-      border-radius: 20px;
-      padding: 26px 28px;
-      margin-bottom: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .hero-banner h1 {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .hero-banner p {
-      font-size: 14px;
-      opacity: 0.92;
-      max-width: 600px;
-    }
-
-    /* 2 KPI CARDS ONLY */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .kpi-label {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .kpi-value {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.1;
-    }
-
-    .kpi-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .kpi-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: flex;
+    .nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      color: #FFF;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
     }
-
-    .kpi-icon.teal {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    /* FILTER TOOLBAR */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .search-box {
-      flex: 1;
-      min-width: 240px;
-      max-width: 380px;
-    }
-
-    .chips {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text-muted);
-      padding: 7px 14px;
+    .nav-avatar {
+      width: 36px;
+      height: 36px;
       border-radius: 999px;
+      background: #FFF;
+      color: var(--dark);
       font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .chip:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    /* COMPETITION CARDS */
-    .comp-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 18px;
-    }
-
-    .comp-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .comp-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .poster-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: #eef2f7;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .poster-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s;
-    }
-
-    .comp-card:hover .poster-wrap img {
-      transform: scale(1.03);
-    }
-
-    .poster-fallback {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
+      font-weight: 800;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      text-align: center;
-      background: linear-gradient(145deg, #e8f1fa 0%, #dbeafe 100%);
-      color: var(--primary);
     }
-
-    .poster-fallback strong {
-      font-size: 18px;
-      margin-bottom: 6px;
-    }
-
-    .poster-fallback small {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .poster-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(4px);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .comp-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .comp-org {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    .comp-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 8px;
-      line-height: 1.3;
-    }
-
-    .comp-meta {
-      font-size: 12px;
-      color: var(--text-muted);
+    .overlay-bg { position: fixed; inset: 0; z-index: 60; }
+    .menu-pop {
+      position: fixed;
+      top: calc(64px + env(safe-area-inset-top));
+      left: 14px;
+      width: 210px;
+      background: #FFF;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+      padding: 8px;
+      z-index: 70;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      margin-bottom: 14px;
     }
-
-    .comp-actions {
-      margin-top: auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    /* TEAM MATCHING CARDS */
-    .section-head {
+    .menu-item {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #000;
     }
-
-    .section-head h2 {
-      font-size: 20px;
+    .menu-item:hover { background: #F3F4F6; }
+    .menu-left { display: inline-flex; align-items: center; gap: 12px; }
+    .unread-badge {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #FFF;
+      font-size: 11px;
       font-weight: 800;
-    }
-
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 16px;
-    }
-
-    .team-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .badge {
       display: inline-flex;
       align-items: center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
+      justify-content: center;
     }
 
-    .badge-blue { background: var(--primary-soft); color: var(--primary); }
-    .badge-teal { background: var(--accent-soft); color: #0f766e; }
-    .badge-green { background: var(--success-soft); color: var(--success); }
-    .badge-amber { background: var(--warning-soft); color: var(--warning); }
-
-    /* 2-STEP HMPS FORM */
-    .wizard-card {
-      max-width: 680px;
+    /* Container & Surfaces */
+    .container {
+      width: 100%;
+      max-width: 1120px;
       margin: 0 auto;
-      background: var(--surface);
+      padding: 20px 16px calc(48px + env(safe-area-inset-bottom));
+    }
+    .surface {
+      background: #FFF;
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      min-width: 0;
+      max-width: 100%;
+    }
+    .empty {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    .step-indicator {
+    /* Toolbar */
+    .toolbar {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 22px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
-
-    .step-pill {
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex: 1;
-      padding: 10px 14px;
-      border-radius: 10px;
+      min-width: 0;
+    }
+    .search-wrap { position: relative; flex: 1; min-width: 0; max-width: 420px; }
+    .search-wrap svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9CA3AF;
+      pointer-events: none;
+    }
+    .search-inp {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px 0 38px;
       border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #FFF;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-inp:focus { border-color: var(--primary); }
+    .btn-filter {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--body);
       font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-add {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFF;
+      font-size: 13.5px;
       font-weight: 700;
-      color: var(--text-muted);
-      background: var(--surface-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .results-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .count-txt { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .sort-sel {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFF;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--body);
     }
 
-    .step-pill.active {
-      border-color: var(--primary);
+    /* Competition Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .comp-card {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      display: flex;
+      gap: 14px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .comp-card.clickable { cursor: pointer; }
+    .comp-card:hover { border-color: #BAE6FD; }
+
+    /* Lightweight Poster Box with CSS Gradient Fallback */
+    .poster-box {
+      position: relative;
+      width: 104px;
+      height: 138px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #E5E7EB;
+    }
+    .poster-fallback {
+      position: absolute;
+      inset: 0;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFF;
+      font-weight: 800;
+    }
+    .poster-fallback-tag {
+      font-size: 9px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 2px 6px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+    .poster-fallback-title {
+      font-size: 11px;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+    .poster-img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .comp-body {
+      flex: 1;
+      min-width: 0;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .comp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 0;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+    .badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #F3F4F6;
+      color: #4B5563;
+      max-width: 100%;
+    }
+    .badge.nas { background: #E0F2FE; color: #0369A1; }
+    .badge.int { background: #EDE9FE; color: #6D28D9; }
+    .badge.ok { background: var(--green-bg); color: var(--green); }
+    .badge.warn { background: #FEF3C7; color: #B45309; }
+    .icon-grp { display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0; }
+    .ico-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #9CA3AF;
+    }
+    .ico-btn.saved { color: var(--primary); }
+    .comp-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 6px 0 3px;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+    .comp-org {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 6px;
+      overflow-wrap: anywhere;
+    }
+    .comp-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid #F3F4F6;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .meta-grp { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: #4B5563; }
+    .meta-item { display: inline-flex; align-items: center; gap: 4px; }
+
+    /* Kebab Menu */
+    .kebab-wrap { position: relative; }
+    .kebab-menu {
+      position: absolute;
+      top: 30px;
+      right: 0;
+      width: 184px;
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+      padding: 6px;
+      z-index: 75;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .kebab-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .kebab-item:hover { background: #F3F4F6; }
+    .kebab-item.danger { color: var(--red); }
+
+    /* HMPS KPI, Tabs & Action Pills */
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .kpi-card {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+    .kpi-lbl { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .kpi-val { font-size: 32px; font-weight: 800; line-height: 1.1; }
+    .seg-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #E5E7EB;
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+    .seg-bar.two { grid-template-columns: 1fr 1fr; }
+    .seg-btn {
+      padding: 9px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4B5563;
+    }
+    .seg-btn.active { background: #FFF; color: var(--text); font-weight: 700; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+    .act-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .act-pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .act-pill.edit { background: var(--primary-soft); color: #0284C7; }
+    .act-pill.arch { background: var(--orange); color: #FFF; }
+    .act-pill.pub { background: var(--primary); color: #FFF; }
+    .act-pill.del { background: var(--red-bg); color: var(--red); }
+
+    /* Detail Split & Teams */
+    .detail-split {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .detail-poster {
+      position: relative;
+      width: 100%;
+      min-height: 260px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      cursor: zoom-in;
+      background: #F8FAFC;
+    }
+    .detail-poster .poster-img { max-height: 500px; object-fit: contain; margin: 0 auto; }
+    .zoom-tag {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 3;
+      background: rgba(17, 24, 39, 0.78);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #F3F4F6;
+      font-size: 13px;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-k { color: var(--muted); flex-shrink: 0; }
+    .info-v { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+    .team-card {
+      background: #FFF;
+      border: 1px solid #D1D5DB;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .avatar-sm {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .team-btns { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-chat {
+      flex: 1;
+      height: 38px;
+      border-radius: 999px;
+      border: 1.5px solid #9CA3AF;
+      background: #FFF;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-join {
+      flex: 1;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFF;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .poster-preview-box {
+    /* Forms & Inputs */
+    .form-wrap { max-width: 680px; margin: 20px auto 48px; padding: 0 16px; }
+    .fg { margin-bottom: 14px; }
+    .fl { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .inp {
       width: 100%;
-      max-height: 300px;
-      border: 2px dashed var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
-      background: var(--bg);
-      margin-bottom: 14px;
-      overflow: hidden;
-    }
-
-    .poster-preview-box img {
-      max-height: 250px;
-      max-width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      object-fit: contain;
+      background: #F9FAFB;
+      font-size: 13.5px;
+      outline: none;
     }
+    .inp:focus { border-color: var(--primary); background: #FFF; }
+    .readonly {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #F3F4F6;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .upload-zone {
+      width: 100%;
+      height: 130px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #FFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .scale-grid, .check-grid, .form-2, .modal-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .scale-btn {
+      height: 40px;
+      border-radius: 999px;
+      background: var(--grey);
+      color: #FFF;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .scale-btn.active { background: var(--primary); }
+    .chk-lbl {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--body);
+      cursor: pointer;
+    }
+    .chk-lbl.box { background: #F3F4F6; padding: 8px 10px; border-radius: 10px; }
+    .chk-lbl input { width: 15px; height: 15px; accent-color: var(--primary); }
+    .btn-jenis {
+      margin-top: 10px;
+      width: 100%;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid #BAE6FD;
+    }
+    .inline-jenis {
+      margin-top: 10px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      background: #F9FAFB;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 6px 4px 12px;
+    }
+    .inline-jenis input { flex: 1; min-width: 0; border: none; background: transparent; font-size: 13px; outline: none; }
 
-    /* MODAL */
-    .modal-backdrop {
+    /* Notifications */
+    .notif-card {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 10px;
+    }
+    .notif-card.unread { border-color: #BAE6FD; background: #F8FCFF; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--primary); margin-top: 6px; flex-shrink: 0; }
+
+    /* Modals & Lightbox */
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(3px);
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      background: #FFF;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-box.logout { max-width: 330px; text-align: center; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .lightbox-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(15, 23, 42, 0.9);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 18px;
-      z-index: 80;
+    }
+    .lightbox-box { position: relative; max-width: 92vw; max-height: 90vh; text-align: center; }
+    .lightbox-box img { max-width: 90vw; max-height: 80vh; object-fit: contain; border-radius: 12px; margin: 0 auto; }
+    .lightbox-close {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #FFF;
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 700;
     }
 
-    .modal-box {
-      width: 100%;
-      max-width: 760px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: #fff;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow-md);
-      position: relative;
-    }
-
-    .modal-detail-grid {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .modal-poster {
-      width: 100%;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      background: #eef2f7;
-    }
-
-    .modal-poster img {
-      width: 100%;
-      display: block;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: #0f172a;
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
-      z-index: 100;
-      animation: fadeUp 0.25s ease;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    /* Mobile (<=640px) */
     @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .mobile-nav { display: flex; }
-      .profile-meta { display: none; }
-      .kpi-grid { grid-template-columns: 1fr; }
-      .modal-detail-grid { grid-template-columns: 1fr; }
-      .hero-banner { padding: 20px; }
-      .hero-banner h1 { font-size: 20px; }
+      .grid-2, .detail-split, .form-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 14px 12px calc(40px + env(safe-area-inset-bottom)); }
+      .comp-card { padding: 12px; gap: 11px; }
+      .poster-box { width: 84px; height: 112px; }
+      .comp-title { font-size: 14px; }
+      .toolbar-left { width: 100%; }
+      .search-wrap { max-width: none; }
     }
   </style>
 </head>
 <body>
-
-  <!-- ==================== LOGIN SCREEN ==================== -->
-  <section id="authView" class="auth-wrapper">
-    <div class="auth-card">
-      <div class="brand-row">
-        <div class="brand-logo">
-          <img
-            src="posters/logo-uin.png"
-            alt="Logo UIN"
-            data-fallbacks="logo-uin.png|posters/logo uin.png|logo.png"
-            onerror="handleImgFallback(this, 'UIN')"
-          />
-        </div>
-        <div>
-          <div class="brand-title">e semesta</div>
-          <div class="brand-sub">Portal Lomba & Cari Partner Tim · UIN Jakarta</div>
-        </div>
-      </div>
-
-      <div class="role-tabs">
-        <button type="button" class="role-tab active" id="tabMahasiswa" onclick="setLoginRole('mahasiswa')">Mahasiswa (SSO)</button>
-        <button type="button" class="role-tab" id="tabHmps" onclick="setLoginRole('hmps')">Akun HMPS</button>
-      </div>
-
-      <form id="loginForm" onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label id="labelIdentity" for="loginIdentity">Email SSO UIN / NIM</label>
-          <input id="loginIdentity" class="input" type="text" placeholder="contoh: nama@mhs.uinjkt.ac.id atau 1251440044" required />
-          <div id="identityHint" class="hint-text">Khusus mahasiswa aktif UIN Syarif Hidayatullah Jakarta (Semester 1–5).</div>
-        </div>
-
-        <div class="form-group" id="semesterGroup">
-          <label for="loginSemester">Semester Saat Ini</label>
-          <select id="loginSemester" class="input">
-            <option value="1">Semester 1</option>
-            <option value="2">Semester 2</option>
-            <option value="3" selected>Semester 3</option>
-            <option value="4">Semester 4</option>
-            <option value="5">Semester 5</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="loginName">Nama Tampilan / Himpunan</label>
-          <input id="loginName" class="input" type="text" placeholder="contoh: Rangga Aditya" required />
-        </div>
-
-        <div id="loginError" class="error-text hidden"></div>
-
-        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 8px;">Masuk ke Beranda</button>
-      </form>
-
-      <div style="margin-top: 14px; text-align: center;">
-        <button type="button" class="btn btn-ghost" style="font-size: 12px;" onclick="quickDemoLogin()">
-          Coba Masuk Cepat (Demo Mahasiswa Sem. 3)
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== MAIN APP ==================== -->
-  <div id="appView" class="hidden">
-    <header class="navbar">
-      <div class="navbar-inner">
-        <!-- Menu Kiri (Terpisah dari Profil) -->
-        <div class="nav-left">
-          <div class="nav-brand" onclick="switchTab('home')">
-            <div class="brand-logo">
-              <img
-                src="posters/logo-uin.png"
-                alt="e semesta"
-                data-fallbacks="logo-uin.png|posters/logo uin.png|logo.png"
-                onerror="handleImgFallback(this, 'eS')"
-              />
-            </div>
-            <span>e semesta</span>
-          </div>
-
-          <nav class="nav-links" aria-label="Menu Utama">
-            <button type="button" class="nav-link active" data-nav="home" onclick="switchTab('home')">Info Lomba</button>
-            <button type="button" class="nav-link" data-nav="teams" onclick="switchTab('teams')">Cari Partner Tim</button>
-            <button type="button" class="nav-link hidden" id="navUploadDesktop" data-nav="upload" onclick="switchTab('upload')">+ Upload Lomba</button>
-          </nav>
-        </div>
-
-        <!-- Kanan: Notifikasi & Profil -->
-        <div class="nav-right">
-          <button type="button" class="icon-btn" onclick="toggleNotifDropdown()" aria-label="Notifikasi">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-            </svg>
-            <span id="notifBadge" class="notif-badge hidden">0</span>
-          </button>
-
-          <button type="button" class="profile-pill" onclick="toggleProfileDropdown()">
-            <div id="userAvatar" class="avatar">RA</div>
-            <div class="profile-meta">
-              <div id="userNameText" class="profile-name">Mahasiswa</div>
-              <div id="userRoleText" class="profile-role">Semester 3</div>
-            </div>
-          </button>
-
-          <!-- Dropdown Notifikasi -->
-          <div id="notifDropdown" class="dropdown-panel hidden">
-            <div class="dropdown-header">
-              <span>Notifikasi</span>
-              <button type="button" class="btn-ghost" style="border:none;font-size:12px;cursor:pointer;" onclick="markAllRead()">Tandai dibaca</button>
-            </div>
-            <div id="notifList" class="notif-list"></div>
-          </div>
-
-          <!-- Dropdown Profil -->
-          <div id="profileDropdown" class="dropdown-panel hidden" style="width: 230px;">
-            <div style="padding: 14px; border-bottom: 1px solid var(--border);">
-              <div id="dropName" style="font-weight: 700; font-size: 14px;">-</div>
-              <div id="dropEmail" style="font-size: 12px; color: var(--text-muted); word-break: break-all;">-</div>
-            </div>
-            <div style="padding: 8px;">
-              <button type="button" class="btn btn-outline btn-block" style="font-size: 13px;" onclick="logout()">Ganti Akun / Keluar</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mobile Navigation -->
-      <div class="mobile-nav">
-        <button type="button" class="nav-link active" data-nav="home" onclick="switchTab('home')">Info Lomba</button>
-        <button type="button" class="nav-link" data-nav="teams" onclick="switchTab('teams')">Cari Partner Tim</button>
-        <button type="button" class="nav-link hidden" id="navUploadMobile" data-nav="upload" onclick="switchTab('upload')">+ Upload Lomba</button>
-      </div>
-    </header>
-
-    <main class="container">
-      <!-- ==================== TAB 1: HOME / INFO LOMBA ==================== -->
-      <section id="tabHome">
-        <div class="hero-banner">
-          <div>
-            <h1>Temukan Lomba Resmi & Partner Tim di UIN Jakarta</h1>
-            <p>Informasi kompetisi terkurasi dari HMPS dan kampus nasional, khusus mendukung mahasiswa hingga Semester 5 untuk berprestasi bareng tim yang pas.</p>
-          </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="btn" style="background:#fff; color:var(--primary);" onclick="switchTab('teams')">Cari Partner Tim</button>
-            <button type="button" id="heroUploadBtn" class="btn hidden" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.35);" onclick="switchTab('upload')">+ Publikasi Lomba</button>
-          </div>
-        </div>
-
-        <!-- 2 KPI Summary Cards (Tanpa Rekap Insight) -->
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div>
-              <div class="kpi-label">Lomba Aktif Terbuka</div>
-              <div id="kpiCompCount" class="kpi-value">0</div>
-              <div class="kpi-sub">Terverifikasi dari HMPS & Nasional</div>
-            </div>
-            <div class="kpi-icon">🏆</div>
-          </div>
-          <div class="kpi-card">
-            <div>
-              <div class="kpi-label">Tim Mencari Anggota</div>
-              <div id="kpiTeamCount" class="kpi-value">0</div>
-              <div class="kpi-sub">Terbuka untuk Mahasiswa Semester 1–5</div>
-            </div>
-            <div class="kpi-icon teal">🤝</div>
-          </div>
-        </div>
-
-        <!-- Search & Filter -->
-        <div class="toolbar">
-          <div class="search-box">
-            <input id="searchComp" class="input" type="text" placeholder="Cari nama lomba, penyelenggara, atau kategori..." oninput="renderCompetitions()" />
-          </div>
-          <div id="categoryChips" class="chips"></div>
-        </div>
-
-        <!-- Grid Lomba -->
-        <div id="compGrid" class="comp-grid"></div>
-      </section>
-
-      <!-- ==================== TAB 2: CARI PARTNER TIM ==================== -->
-      <section id="tabTeams" class="hidden">
-        <div class="section-head">
-          <div>
-            <h2>Cari Partner Tim</h2>
-            <p style="font-size: 13px; color: var(--text-muted);">Gabung tim yang sudah terbentuk atau buat lowongan baru untuk lomba incaranmu.</p>
-          </div>
-          <button type="button" class="btn btn-primary" onclick="openTeamModal()">+ Buat Postingan Cari Tim</button>
-        </div>
-
-        <div class="toolbar">
-          <select id="filterTeamComp" class="input" style="max-width: 320px;" onchange="renderTeams()">
-            <option value="ALL">Semua Lomba</option>
-          </select>
-        </div>
-
-        <div id="teamGrid" class="team-grid"></div>
-      </section>
-
-      <!-- ==================== TAB 3: UPLOAD LOMBA (HMPS - 2 STEP) ==================== -->
-      <section id="tabUpload" class="hidden">
-        <div class="wizard-card">
-          <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 6px;">Publikasi Lomba Baru (HMPS)</h2>
-          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">Cukup 2 langkah ringkas — langsung tayang di beranda mahasiswa.</p>
-
-          <div class="step-indicator">
-            <div id="stepPill1" class="step-pill active">1. Informasi Lomba</div>
-            <div id="stepPill2" class="step-pill">2. Poster & Publikasi</div>
-          </div>
-
-          <form id="uploadCompForm" onsubmit="submitNewCompetition(event)">
-            <!-- Step 1 -->
-            <div id="uploadStep1">
-              <div class="form-group">
-                <label for="compTitleInput">Nama Lomba</label>
-                <input id="compTitleInput" class="input" type="text" placeholder="contoh: IONIC 2026" required />
-              </div>
-
-              <div class="form-group">
-                <label for="compOrgInput">Penyelenggara / HMPS</label>
-                <input id="compOrgInput" class="input" type="text" placeholder="contoh: HIMSI UIN Syarif Hidayatullah Jakarta" required />
-              </div>
-
-              <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                <div class="form-group">
-                  <label for="compCatSelect">Kategori</label>
-                  <select id="compCatSelect" class="input" onchange="toggleCustomCategory()">
-                    <option value="IT & Digital">IT & Digital</option>
-                    <option value="Bisnis & Essay">Bisnis & Essay</option>
-                    <option value="Sains & Pertanian">Sains & Pertanian</option>
-                    <option value="Desain & UI/UX">Desain & UI/UX</option>
-                    <option value="CUSTOM">+ Kategori Custom...</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label for="compDeadlineInput">Batas Pendaftaran</label>
-                  <input id="compDeadlineInput" class="input" type="date" required />
-                </div>
-              </div>
-
-              <div id="customCatGroup" class="form-group hidden">
-                <label for="compCustomCat">Nama Kategori Custom</label>
-                <input id="compCustomCat" class="input" type="text" placeholder="contoh: Cyber Security / Data Science" />
-              </div>
-
-              <div class="form-group">
-                <label for="compDescInput">Deskripsi Singkat & Syarat</label>
-                <textarea id="compDescInput" class="input" rows="3" placeholder="Jelaskan cabang lomba, skala (Nasional/Regional), dan benefit peserta..." required></textarea>
-              </div>
-
-              <div style="display:flex; justify-content:flex-end;">
-                <button type="button" class="btn btn-primary" onclick="goUploadStep(2)">Lanjut ke Poster →</button>
-              </div>
-            </div>
-
-            <!-- Step 2 -->
-            <div id="uploadStep2" class="hidden">
-              <div class="poster-preview-box">
-                <img id="posterPreviewImg" class="hidden" alt="Preview Poster" />
-                <div id="posterPreviewEmpty" style="font-size: 13px; color: var(--text-muted); padding: 28px 0;">
-                  Preview poster akan tampil di sini
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="compPosterFile">Upload File Poster (JPG/PNG)</label>
-                <input id="compPosterFile" class="input" type="file" accept="image/*" onchange="handlePosterFileSelect(event)" />
-              </div>
-
-              <div class="form-group">
-                <label for="compPosterUrl">Atau Path Poster di GitHub (opsional)</label>
-                <input id="compPosterUrl" class="input" type="text" placeholder="contoh: posters/nama-lomba.png" oninput="previewPosterUrl(this.value)" />
-              </div>
-
-              <div class="form-group">
-                <label for="compLinkInput">Link Pendaftaran / Guidebook</label>
-                <input id="compLinkInput" class="input" type="url" placeholder="https://..." />
-              </div>
-
-              <div style="display:flex; justify-content:space-between; gap:10px;">
-                <button type="button" class="btn btn-outline" onclick="goUploadStep(1)">← Kembali</button>
-                <button type="submit" class="btn btn-accent">Publikasikan Lomba Sekarang</button>
-              </div>
-            </div>
-          </form>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- ==================== MODAL DETAIL LOMBA ==================== -->
-  <div id="detailModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'detailModal')">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-        <span id="detailBadge" class="badge badge-blue">Kategori</span>
-        <button type="button" class="btn btn-ghost" onclick="closeModal('detailModal')">✕ Tutup</button>
-      </div>
-      <div class="modal-detail-grid">
-        <div class="modal-poster" id="detailPosterWrap"></div>
-        <div>
-          <div id="detailOrg" style="font-size:13px; font-weight:700; color:var(--accent); margin-bottom:4px;"></div>
-          <h2 id="detailTitle" style="font-size:22px; font-weight:800; margin-bottom:10px;"></h2>
-          <p id="detailDesc" style="font-size:14px; color:var(--text-muted); margin-bottom:16px;"></p>
-
-          <div style="background:var(--surface-soft); padding:12px 14px; border-radius:12px; font-size:13px; margin-bottom:18px; display:flex; flex-direction:column; gap:6px;">
-            <div><strong>Batas Daftar:</strong> <span id="detailDeadline"></span></div>
-            <div><strong>Target Peserta:</strong> Mahasiswa Aktif (prioritas Sem. 1–5)</div>
-            <div><strong>Skala:</strong> <span id="detailScale"></span></div>
-          </div>
-
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" id="detailFindTeamBtn" class="btn btn-primary">Cari / Gabung Tim Lomba Ini</button>
-            <a id="detailRegisterLink" href="#" target="_blank" rel="noopener" class="btn btn-outline">Buka Info Pendaftaran</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL BUAT TIM ==================== -->
-  <div id="teamModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'teamModal')">
-    <div class="modal-box" style="max-width: 500px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-        <h3 style="font-size:18px; font-weight:800;">Buat Postingan Cari Partner Tim</h3>
-        <button type="button" class="btn btn-ghost" onclick="closeModal('teamModal')">✕</button>
-      </div>
-      <form onsubmit="submitNewTeam(event)">
-        <div class="form-group">
-          <label for="teamCompSelect">Pilih Lomba</label>
-          <select id="teamCompSelect" class="input" required></select>
-        </div>
-        <div class="form-group">
-          <label for="teamRoleNeeded">Role yang Dicari</label>
-          <input id="teamRoleNeeded" class="input" type="text" placeholder="contoh: UI/UX Designer & Pitch Deck" required />
-        </div>
-        <div class="form-group">
-          <label for="teamSlots">Kebutuhan Anggota</label>
-          <select id="teamSlots" class="input">
-            <option value="1">Butuh 1 orang lagi</option>
-            <option value="2">Butuh 2 orang lagi</option>
-            <option value="3">Butuh 3 orang lagi</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="teamNote">Catatan / Kriteria Singkat</label>
-          <textarea id="teamNote" class="input" rows="3" placeholder="contoh: Domisili Ciputat/online fleksibel, niat gas sampai final..." required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Posting Pencarian Tim</button>
-      </form>
-    </div>
-  </div>
-
-  <div id="toastContainer"></div>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-host" aria-live="polite"></div>
 
   <script>
-    // =========================================================================
-    // OPSIONAL: KONFIGURASI FIREBASE (e-competition-uinjkt)
-    // Jika belum diisi, aplikasi tetap berjalan lancar menggunakan localStorage.
-    // =========================================================================
-    const FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "e-competition-uinjkt.firebaseapp.com",
-      projectId: "e-competition-uinjkt"
-    };
+    (function () {
+      'use strict';
 
-    const STORAGE_KEYS = {
-      USER: "esemesta_user_v12",
-      COMPS: "esemesta_comps_v12",
-      TEAMS: "esemesta_teams_v12",
-      NOTIFS: "esemesta_notifs_v12"
-    };
-
-    // Data awal lomba menggunakan poster asli di folder posters/ (plus fallback)
-    const DEFAULT_COMPETITIONS = [
-      {
-        id: "comp-ionic-2026",
-        title: "IONIC 2026",
-        org: "HIMSI & FST UIN Jakarta",
-        category: "IT & Digital",
-        deadline: "2026-12-28",
-        scale: "Nasional",
-        poster: "posters/Ionic 2026.png",
-        fallbacks: "Ionic 2026.png|posters/ionic 2026.png|posters/ionic.png|posters/Ionic 2026.jpg",
-        link: "https://instagram.com",
-        desc: "Information Technology and Innovation Competition 2026. Cabang UI/UX Design, Business Plan IT, dan Web Development untuk mahasiswa aktif."
-      },
-      {
-        id: "comp-agrifest-2026",
-        title: "Agrifest 2026",
-        org: "HMPS Agribisnis FST UIN Jakarta",
-        category: "Sains & Pertanian",
-        deadline: "2026-12-22",
-        scale: "Nasional",
-        poster: "posters/Agrifest 2026.png",
-        fallbacks: "Agrifest 2026.png|posters/agrifest 2026.png|posters/agrifest.png|posters/Agrifest 2026.jpg",
-        link: "https://instagram.com",
-        desc: "Kompetisi inovasi pangan, esai ilmiah, dan business model canvas agribisnis berkelanjutan tingkat mahasiswa."
-      },
-      {
-        id: "comp-arkavidia-11",
-        title: "Arkavidia 11.0",
-        org: "HMIF ITB",
-        category: "IT & Digital",
-        deadline: "2027-01-15",
-        scale: "Nasional",
-        poster: "posters/Arkavidia.png",
-        fallbacks: "Arkavidia.png|posters/arkavidia.png|posters/Arkavidia 11.0.png|posters/Arkavidia.jpg",
-        link: "https://arkavidia.com",
-        desc: "Ajang bergengsi Competitive Programming, Datavidia, UXvidia, dan Hackvidia bagi mahasiswa informatika & sistem informasi."
-      },
-      {
-        id: "comp-uinic-8",
-        title: "UINIC 8.0",
-        org: "UIN Syarif Hidayatullah Jakarta",
-        category: "Bisnis & Essay",
-        deadline: "2027-01-10",
-        scale: "Nasional",
-        poster: "posters/uinic 8.png",
-        fallbacks: "uinic 8.png|posters/UINIC 8.png|posters/uinic.png|posters/uinic 8.jpg",
-        link: "https://instagram.com",
-        desc: "UIN Innovation Competition 8.0 menghadirkan lomba karya tulis ilmiah, bisnis digital, dan poster edukasi untuk mahasiswa lintas prodi."
-      }
-    ];
-
-    const DEFAULT_TEAMS = [
-      {
-        id: "team-1",
-        compId: "comp-ionic-2026",
-        compTitle: "IONIC 2026",
-        leader: "Miftahurrahman",
-        semester: "Semester 3 · Sistem Informasi",
-        roleNeeded: "UI/UX Designer (Figma)",
-        slotsLeft: 1,
-        note: "Sudah ada hipotesis & alur produk, butuh 1 orang yang jago prototyping di Figma biar gas submit.",
-        joined: false
-      },
-      {
-        id: "team-2",
-        compId: "comp-arkavidia-11",
-        compTitle: "Arkavidia 11.0",
-        leader: "Luthfia Zahra",
-        semester: "Semester 3 · Sistem Informasi",
-        roleNeeded: "Frontend / Research UXvidia",
-        slotsLeft: 2,
-        note: "Fokus cabang UXvidia. Cari partner semester 1–5 yang siap diskusi rutin via Discord/kampus.",
-        joined: false
-      },
-      {
-        id: "team-3",
-        compId: "comp-uinic-8",
-        compTitle: "UINIC 8.0",
-        leader: "Farhan Rafsan",
-        semester: "Semester 3 · Sistem Informasi",
-        roleNeeded: "Business Analyst & Pitch Deck",
-        slotsLeft: 1,
-        note: "Draft proposal udah 50%, cari partner buat bantu finansial proyeksi & slide presentasi.",
-        joined: false
-      }
-    ];
-
-    const DEFAULT_NOTIFS = [
-      {
-        id: "n-1",
-        text: "Selamat datang di e semesta! Cek 4 poster lomba aktif terbaru dan temukan partner timmu.",
-        time: "Baru saja",
-        unread: true
-      }
-    ];
-
-    let state = {
-      loginRole: "mahasiswa",
-      user: null,
-      activeTab: "home",
-      activeCategory: "Semua",
-      competitions: [],
-      teams: [],
-      notifs: [],
-      uploadedPosterDataUrl: ""
-    };
-
-    // ========== IMAGE FALLBACK HANDLER ==========
-    function handleImgFallback(img, fallbackTitle) {
-      const list = (img.dataset.fallbacks || "").split("|").filter(Boolean);
-      if (list.length > 0) {
-        const nextSrc = list.shift();
-        img.dataset.fallbacks = list.join("|");
-        img.src = nextSrc;
-      } else {
-        const parent = img.parentElement;
-        if (!parent) return;
-        if (parent.classList.contains("brand-logo")) {
-          parent.innerHTML = `<span style="font-weight:800;font-size:13px;color:var(--primary);">${fallbackTitle}</span>`;
-        } else {
-          parent.innerHTML = `
-            <div class="poster-fallback">
-              <strong>${escapeHtml(fallbackTitle)}</strong>
-              <small>Pastikan file poster ada di folder <code>posters/</code></small>
-            </div>
-          `;
+      var STORAGE_KEY = 'esemesta_portal_v12';
+      var memStore = {};
+      var safeStorage = {
+        get: function (k) {
+          try { var v = window.localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
+          return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+        },
+        set: function (k, v) {
+          memStore[k] = v;
+          try { window.localStorage.setItem(k, v); } catch (e) {}
         }
-      }
-    }
+      };
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+      var DEFAULT_CATS = ['Cyber Security', 'Coding', 'Web Dev', 'Business Case', 'Paper', 'IOT', 'Video', 'Essai', 'Debate', 'UI/UX Design'];
 
-    // ========== INIT & STORAGE ==========
-    function loadData() {
-      try {
-        state.competitions = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMPS)) || DEFAULT_COMPETITIONS;
-        state.teams = JSON.parse(localStorage.getItem(STORAGE_KEYS.TEAMS)) || DEFAULT_TEAMS;
-        state.notifs = JSON.parse(localStorage.getItem(STORAGE_KEYS.NOTIFS)) || DEFAULT_NOTIFS;
-        state.user = JSON.parse(sessionStorage.getItem(STORAGE_KEYS.USER)) || null;
-      } catch (e) {
-        state.competitions = [...DEFAULT_COMPETITIONS];
-        state.teams = [...DEFAULT_TEAMS];
-        state.notifs = [...DEFAULT_NOTIFS];
-      }
-    }
-
-    function saveData() {
-      localStorage.setItem(STORAGE_KEYS.COMPS, JSON.stringify(state.competitions));
-      localStorage.setItem(STORAGE_KEYS.TEAMS, JSON.stringify(state.teams));
-      localStorage.setItem(STORAGE_KEYS.NOTIFS, JSON.stringify(state.notifs));
-    }
-
-    // ========== AUTH FLOW ==========
-    function setLoginRole(role) {
-      state.loginRole = role;
-      document.getElementById("tabMahasiswa").classList.toggle("active", role === "mahasiswa");
-      document.getElementById("tabHmps").classList.toggle("active", role === "hmps");
-      document.getElementById("semesterGroup").classList.toggle("hidden", role === "hmps");
-      document.getElementById("loginError").classList.add("hidden");
-
-      const identityInput = document.getElementById("loginIdentity");
-      const labelIdentity = document.getElementById("labelIdentity");
-      const hint = document.getElementById("identityHint");
-      const nameInput = document.getElementById("loginName");
-
-      if (role === "hmps") {
-        labelIdentity.textContent = "Email Resmi Himpunan (@gmail.com)";
-        identityInput.placeholder = "contoh: himsi.uinjkt@gmail.com";
-        hint.textContent = "Akun HMPS/Himpunan menggunakan domain @gmail.com.";
-        nameInput.placeholder = "contoh: HIMSI UIN Jakarta";
-      } else {
-        labelIdentity.textContent = "Email SSO UIN / NIM";
-        identityInput.placeholder = "contoh: rangga@mhs.uinjkt.ac.id atau 1251440044";
-        hint.textContent = "Khusus mahasiswa aktif UIN Syarif Hidayatullah Jakarta (Semester 1–5).";
-        nameInput.placeholder = "contoh: Rangga Aditya";
-      }
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const identity = document.getElementById("loginIdentity").value.trim();
-      const name = document.getElementById("loginName").value.trim();
-      const semester = document.getElementById("loginSemester").value;
-      const errBox = document.getElementById("loginError");
-      errBox.classList.add("hidden");
-
-      if (state.loginRole === "hmps" && !identity.toLowerCase().endsWith("@gmail.com")) {
-        errBox.textContent = "Akun HMPS wajib menggunakan email @gmail.com.";
-        errBox.classList.remove("hidden");
-        return;
+      function createSeed() {
+        return {
+          auth: { role: null, loginMode: 'student' },
+          studentProfile: {
+            name: 'Rangga Aditya Yudhanegara',
+            nim: '1251440044',
+            prodi: 'Sistem Informasi',
+            semester: 'Semester 3',
+            email: 'rangga.aditya25@mhs.uinjkt.ac.id',
+            initials: 'RA'
+          },
+          hmpsProfile: {
+            name: 'HIMSI UIN Syarif Hidayatullah Jakarta',
+            fakultas: 'Fakultas Sains dan Teknologi',
+            email: 'himsi.uinjkt@gmail.com',
+            status: 'Pengelola Aktif',
+            initials: 'HM'
+          },
+          categories: DEFAULT_CATS.slice(),
+          lombas: [
+            { id: 'l-uinic', title: 'UINIC 8.0', org: 'HIMTI & HIMSI UIN Syarif Hidayatullah Jakarta', file: 'uinic 8.png', dataUrl: '', scale: 'Nasional', cats: ['UI/UX Design', 'Web Dev'], feeType: 'Berbayar', feeText: 'Rp60.000 - Rp65.000', deadline: '2026-11-07', views: 248, cp: '085738048062 (Fathiya)', link: 'https://uinic.uinjkt.ac.id', desc: 'Empowering a Sustainable Digital Ecosystem. Kompetisi nasional UI/UX Design & Web Development beserta Workshop dan Seminar.', color: '#2563EB', status: 'tayang', createdAt: '2026-10-12' },
+            { id: 'l-arka', title: 'ARKAVIDIA 11.0', org: 'HMIF STEI Institut Teknologi Bandung (ITB)', file: 'Arkavidia.png', dataUrl: '', scale: 'Nasional', cats: ['Coding', 'UI/UX Design', 'Cyber Security'], feeType: 'Berbayar', feeText: 'Rp100.000 / tim', deadline: '2026-11-18', views: 312, cp: '@arkavidia', link: 'https://arkavidia.com', desc: "ITB's Biggest Informatics and IT Competition Festival menghadirkan UXvidia, Hackvidia, Competitive Programming, dan Capture The Flag.", color: '#0F766E', status: 'tayang', createdAt: '2026-10-14' },
+            { id: 'l-undana', title: 'Hackathon Ilmu Komputer UNDANA 2026', org: 'Ilmu Komputer Universitas Nusa Cendana (UNDANA)', file: 'hackathon undana.png', dataUrl: '', scale: 'Nasional', cats: ['Cyber Security', 'Coding'], feeType: 'Berbayar', feeText: 'Rp50.000 / orang', deadline: '2026-10-20', views: 184, cp: '0821-4472-6224 (Yudho)', link: 'https://registration.hackathonilkomundana.id', desc: 'Cyber Security x Capture The Flag online via Discord untuk mahasiswa aktif se-Indonesia melalui babak Penyisihan, Semifinal, dan Final.', color: '#0284C7', status: 'tayang', createdAt: '2026-10-08' },
+            { id: 'l-ionic', title: 'IONIC 2026', org: 'Himpunan Mahasiswa Teknik Informatika PENS', file: 'Ionic 2026.png', dataUrl: '', scale: 'Nasional', cats: ['IOT', 'Cyber Security'], feeType: 'Berbayar', feeText: 'Rp45.000 / tim', deadline: '2026-10-07', views: 196, cp: '+62 895-3574-20044 (Rizal)', link: 'https://ionic.pens.ac.id', desc: 'Kompetisi nasional bidang Internet of Things (IoT), Networking, dan Cyber Security bagi tim beranggotakan 2 orang.', color: '#0EA5E9', status: 'tayang', createdAt: '2026-10-02' },
+            { id: 'l-itase', title: 'Dies Natalis ITASE 7.0', org: 'HMSI Telkom University Purwokerto', file: 'dies natalis tel u.png', dataUrl: '', scale: 'Nasional', cats: ['UI/UX Design', 'Web Dev', 'Paper'], feeType: 'Berbayar', feeText: 'Rp55.000 - Rp85.000', deadline: '2026-10-04', views: 162, cp: '0815-7350-4948 (Fahri)', link: 'https://itasefest.com', desc: 'Rise, Grow, and Reach Greater Heights. Cabang UI/UX Design, Web Development, Karya Tulis Ilmiah, dan Pengembangan Bisnis TIK.', color: '#047857', status: 'tayang', createdAt: '2026-09-28' },
+            { id: 'l-sifest', title: 'Hackathon Competition — SIFEST 2026', org: 'HMPS Sistem Informasi Universitas Harkat Negeri', file: 'hackaton harkatnegeri.png', dataUrl: '', scale: 'Nasional', cats: ['Coding', 'Web Dev'], feeType: 'Berbayar', feeText: 'Rp45.000 / tim', deadline: '2026-10-05', views: 145, cp: '0895324462295 (Abas)', link: 'https://sisinfo.harkatnegeri.ac.id', desc: 'Hacking Marathon: Build Solution for Real Problems. Terbuka untuk tim 2-4 mahasiswa dari seluruh Indonesia.', color: '#B91C1C', status: 'tayang', createdAt: '2026-10-01' },
+            { id: 'l-masku', title: 'Maskumambang Fest 4 — National Robotic', org: 'Pondok Pesantren Maskumambang', file: 'Maskumambang.png', dataUrl: '', scale: 'Nasional', cats: ['IOT'], feeType: 'Berbayar', feeText: 'Rp100.000 - Rp230.000', deadline: '2026-10-31', views: 0, cp: '+62 851-9491-9194 (Kak Adin)', link: 'https://fest.maskumambang.ac.id', desc: 'Resilient Generation: National Robotic Competition dengan kategori Soccer, Creative, dan Grasshopper.', color: '#15803D', status: 'draft', createdAt: '2026-09-20' },
+            { id: 'l-agri', title: 'Agrifest 2026 — Business Case Competition', org: 'HIPMA & Departemen Agribisnis IPB University', file: 'Agrifest 2026.png', dataUrl: '', scale: 'Nasional', cats: ['Business Case'], feeType: 'Berbayar', feeText: 'Rp150.000 - Rp230.000', deadline: '2026-08-12', views: 274, cp: 'Zahra (Agrifest IPB)', link: 'https://bit.ly/FAQlombaAgrifest2026', desc: 'Agri-Volution: Kompetisi Business Case tim 3 mahasiswa aktif D3/D4/S1 se-Indonesia.', color: '#1D4ED8', status: 'arsip', createdAt: '2026-07-15' }
+          ],
+          teams: [
+            {
+              id: 't-uinic-1', lombaId: 'l-uinic', title: 'Tim Inovasi FST', leader: 'Rangga Aditya Yudhanegara', prodi: 'Sistem Informasi', email: 'rangga.aditya25@mhs.uinjkt.ac.id', isOwner: true, max: 3, roles: ['UX Researcher', 'Frontend Dev'],
+              desc: 'Fokus cabang UI/UX Design & Web Dev di UINIC 8.0. Sedang menyeleksi 2 rekan tim untuk riset pengguna dan prototipe.',
+              members: [{ name: 'Rangga Aditya Yudhanegara', prodi: 'Sistem Informasi', role: 'Ketua Tim' }],
+              applicants: [
+                { id: 'a-1', name: 'Raudina Rabiatul', prodi: 'Sistem Informasi', email: 'raudina.rabiatul25@mhs.uinjkt.ac.id', role: 'UX Researcher', note: 'Terbiasa menyusun wawancara pengguna dan evaluasi usability.', status: 'Menunggu' },
+                { id: 'a-2', name: 'Farhan Rafsanjani', prodi: 'Sistem Informasi', email: 'farhan.rafsanjani25@mhs.uinjkt.ac.id', role: 'Frontend Dev', note: 'Siap bantu implementasi antarmuka web responsif dari Figma.', status: 'Menunggu' }
+              ],
+              applied: false
+            },
+            { id: 't-uinic-2', lombaId: 'l-uinic', title: 'Synergy UI/UX UIN', leader: 'Nadia Putri', prodi: 'Sistem Informasi', email: 'nadia.putri25@mhs.uinjkt.ac.id', isOwner: false, max: 3, roles: ['UI Designer', 'Pitch Deck'], desc: 'Cari rekan jago Figma dan presentasi untuk cabang UI/UX UINIC 8.0.', members: [{ name: 'Nadia Putri', prodi: 'Sistem Informasi', role: 'Ketua Tim' }], applicants: [], applied: false },
+            { id: 't-arka-1', lombaId: 'l-arka', title: 'UXvidia Explorers', leader: 'Luthfia Rahma', prodi: 'Sistem Informasi', email: 'luthfia.rahma25@mhs.uinjkt.ac.id', isOwner: false, max: 3, roles: ['Product Researcher', 'UI/UX Designer'], desc: 'Menargetkan cabang UXvidia ARKAVIDIA 11.0 ITB. Cari 2 rekan serius.', members: [{ name: 'Luthfia Rahma', prodi: 'Sistem Informasi', role: 'Ketua Tim' }], applicants: [], applied: false },
+            { id: 't-arka-2', lombaId: 'l-arka', title: 'ByteForce CTF', leader: 'Kayla Azzahra', prodi: 'Teknik Informatika', email: 'kayla.azzahra25@mhs.uinjkt.ac.id', isOwner: false, max: 3, roles: ['Web Exploitation'], desc: 'Tim CTF ARKAVIDIA 11.0 butuh 1 anggota lagi yang terbiasa CTF.', members: [{ name: 'Kayla Azzahra', prodi: 'Teknik Informatika', role: 'Ketua Tim' }, { name: 'Adithya Wisnu', prodi: 'Sistem Informasi', role: 'Forensics' }], applicants: [], applied: false },
+            { id: 't-undana-1', lombaId: 'l-undana', title: 'Cyber Shield UIN', leader: 'Inggil Prakoso', prodi: 'Teknik Informatika', email: 'inggil.prakoso25@mhs.uinjkt.ac.id', isOwner: false, max: 3, roles: ['Penetration Tester'], desc: 'Cari partner latihan CTF untuk Hackathon Ilmu Komputer UNDANA 2026.', members: [{ name: 'Inggil Prakoso', prodi: 'Teknik Informatika', role: 'Ketua Tim' }], applicants: [], applied: false },
+            { id: 't-ionic-1', lombaId: 'l-ionic', title: 'IoT Nusantara PENS', leader: 'Miftah Alfarizi', prodi: 'Sistem Informasi', email: 'miftah.alfarizi25@mhs.uinjkt.ac.id', isOwner: false, max: 2, roles: ['Embedded / IoT Dev'], desc: 'Butuh 1 partner sekampus untuk cabang Internet of Things IONIC 2026.', members: [{ name: 'Miftah Alfarizi', prodi: 'Sistem Informasi', role: 'Ketua Tim' }], applicants: [], applied: false },
+            { id: 't-itase-1', lombaId: 'l-itase', title: 'ITASE Digital Builders', leader: 'Amanda Eka', prodi: 'Sistem Informasi', email: 'amanda.eka25@mhs.uinjkt.ac.id', isOwner: false, max: 3, roles: ['Web Developer', 'Business Analyst'], desc: 'Ikut cabang Web Development & Bisnis TIK Dies Natalis ITASE 7.0.', members: [{ name: 'Amanda Eka', prodi: 'Sistem Informasi', role: 'Ketua Tim' }], applicants: [], applied: false },
+            { id: 't-sifest-1', lombaId: 'l-sifest', title: 'Hacking Marathon Squad', leader: 'Adithya Wisnu', prodi: 'Sistem Informasi', email: 'adithya.wisnu25@mhs.uinjkt.ac.id', isOwner: false, max: 4, roles: ['Backend Dev', 'UI/UX Designer'], desc: 'Mencari 2 rekan tambahan untuk bangun MVP web di SIFEST 2026.', members: [{ name: 'Adithya Wisnu', prodi: 'Sistem Informasi', role: 'Ketua Tim' }], applicants: [], applied: false }
+          ],
+          studentSaved: ['l-uinic', 'l-arka'],
+          hmpsSaved: ['l-uinic'],
+          studentNotifs: [
+            { id: 'sn-1', title: '2 Pelamar Baru di Tim Inovasi FST', msg: 'Raudina Rabiatul dan Farhan Rafsanjani mengajukan bergabung untuk UINIC 8.0.', time: '10 menit lalu', read: false, lombaId: 'l-uinic', teamId: 't-uinic-1' },
+            { id: 'sn-2', title: 'Lomba Nasional Terbaru', msg: 'ARKAVIDIA 11.0 (HMIF STEI ITB) dibuka hingga 18 Nov 2026.', time: '2 jam lalu', read: false, lombaId: 'l-arka', teamId: null }
+          ],
+          hmpsNotifs: [
+            { id: 'hn-1', title: 'Laporan Informasi Lomba: IONIC 2026', msg: 'Kendala: Tautan guidebook gelombang 2 — Mohon diperbarui link pendaftaran terbaru.', time: '1 jam lalu', read: false }
+          ]
+        };
       }
 
-      if (state.loginRole === "mahasiswa") {
-        const isNim = /^\d{8,14}$/.test(identity);
-        const isUinMail = identity.toLowerCase().includes("uinjkt.ac.id");
-        if (!isNim && !isUinMail) {
-          errBox.textContent = "Gunakan NIM atau email SSO UIN (@mhs.uinjkt.ac.id).";
-          errBox.classList.remove("hidden");
-          return;
+      function loadState() {
+        var raw = safeStorage.get(STORAGE_KEY);
+        if (raw) {
+          try {
+            var p = JSON.parse(raw);
+            if (p && Array.isArray(p.lombas) && p.lombas.length >= 8 && Array.isArray(p.categories)) return p;
+          } catch (e) {}
         }
+        var s = createSeed();
+        safeStorage.set(STORAGE_KEY, JSON.stringify(s));
+        return s;
       }
 
-      state.user = {
-        role: state.loginRole,
-        identity,
-        name,
-        semester: state.loginRole === "mahasiswa" ? `Semester ${semester}` : "Akun HMPS"
+      var state = loadState();
+      function saveState() { safeStorage.set(STORAGE_KEY, JSON.stringify(state)); }
+
+      var ui = {
+        showPw: false, authErr: '', menuOpen: false, kebabId: null,
+        sView: 'home', activeLomba: null, activeTeam: null, teamTab: 'info',
+        sSearch: '', sSort: 'terbaru', sFilter: { cats: [], scales: [], fees: [] },
+        hView: 'dashboard', hTab: 'tayang', hSearch: '', hFilter: { cats: [], scales: [], fees: [] },
+        editId: null, formStage: 1, draft: null, addJenis: false, newJenis: ''
       };
-      sessionStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(state.user));
-      enterApp();
-    }
 
-    function quickDemoLogin() {
-      state.user = {
-        role: "mahasiswa",
-        identity: "1251440044",
-        name: "Rangga Aditya",
-        semester: "Semester 3"
-      };
-      sessionStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(state.user));
-      enterApp();
-    }
-
-    function logout() {
-      sessionStorage.removeItem(STORAGE_KEYS.USER);
-      state.user = null;
-      document.getElementById("profileDropdown").classList.add("hidden");
-      document.getElementById("appView").classList.add("hidden");
-      document.getElementById("authView").classList.remove("hidden");
-    }
-
-    function enterApp() {
-      document.getElementById("authView").classList.add("hidden");
-      document.getElementById("appView").classList.remove("hidden");
-
-      const initials = state.user.name
-        .split(" ")
-        .map((w) => w[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase();
-
-      document.getElementById("userAvatar").textContent = initials || "US";
-      document.getElementById("userNameText").textContent = state.user.name;
-      document.getElementById("userRoleText").textContent = state.user.semester;
-      document.getElementById("dropName").textContent = state.user.name;
-      document.getElementById("dropEmail").textContent = state.user.identity;
-
-      const isHmps = state.user.role === "hmps";
-      document.getElementById("navUploadDesktop").classList.toggle("hidden", !isHmps);
-      document.getElementById("navUploadMobile").classList.toggle("hidden", !isHmps);
-      document.getElementById("heroUploadBtn").classList.toggle("hidden", !isHmps);
-
-      switchTab("home");
-      renderAll();
-    }
-
-    // ========== NAVIGATION ==========
-    function switchTab(tab) {
-      state.activeTab = tab;
-      document.getElementById("tabHome").classList.toggle("hidden", tab !== "home");
-      document.getElementById("tabTeams").classList.toggle("hidden", tab !== "teams");
-      document.getElementById("tabUpload").classList.toggle("hidden", tab !== "upload");
-
-      document.querySelectorAll("[data-nav]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.nav === tab);
-      });
-
-      if (tab === "upload") goUploadStep(1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    // ========== RENDERING ==========
-    function renderAll() {
-      updateKpis();
-      renderCategories();
-      renderCompetitions();
-      renderTeamDropdowns();
-      renderTeams();
-      renderNotifs();
-    }
-
-    function updateKpis() {
-      document.getElementById("kpiCompCount").textContent = state.competitions.length;
-      const openTeams = state.teams.filter((t) => t.slotsLeft > 0).length;
-      document.getElementById("kpiTeamCount").textContent = openTeams;
-    }
-
-    function renderCategories() {
-      const cats = ["Semua", ...new Set(state.competitions.map((c) => c.category))];
-      const wrap = document.getElementById("categoryChips");
-      wrap.innerHTML = cats
-        .map(
-          (cat) => `
-          <button type="button" class="chip ${state.activeCategory === cat ? "active" : ""}" onclick="setCategory('${escapeHtml(cat)}')">
-            ${escapeHtml(cat)}
-          </button>`
-        )
-        .join("");
-    }
-
-    function setCategory(cat) {
-      state.activeCategory = cat;
-      renderCategories();
-      renderCompetitions();
-    }
-
-    function formatDateIndo(dateStr) {
-      if (!dateStr) return "-";
-      const d = new Date(dateStr + "T00:00:00");
-      if (isNaN(d)) return dateStr;
-      return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
-    }
-
-    function renderCompetitions() {
-      const query = (document.getElementById("searchComp").value || "").toLowerCase();
-      const filtered = state.competitions.filter((c) => {
-        const matchCat = state.activeCategory === "Semua" || c.category === state.activeCategory;
-        const matchQuery =
-          c.title.toLowerCase().includes(query) ||
-          c.org.toLowerCase().includes(query) ||
-          c.category.toLowerCase().includes(query);
-        return matchCat && matchQuery;
-      });
-
-      const grid = document.getElementById("compGrid");
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">Belum ada lomba yang cocok dengan pencarianmu.</div>`;
-        return;
+      function esc(v) {
+        return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
-      grid.innerHTML = filtered
-        .map(
-          (c) => `
-          <article class="comp-card">
-            <div class="poster-wrap" onclick="openDetailModal('${c.id}')">
-              <img
-                src="${escapeHtml(c.poster)}"
-                alt="Poster ${escapeHtml(c.title)}"
-                data-fallbacks="${escapeHtml(c.fallbacks || "")}"
-                onerror="handleImgFallback(this, '${escapeHtml(c.title)}')"
-                loading="lazy"
-              />
-              <span class="poster-tag">${escapeHtml(c.category)}</span>
-            </div>
-            <div class="comp-body">
-              <div class="comp-org">${escapeHtml(c.org)}</div>
-              <h3 class="comp-title">${escapeHtml(c.title)}</h3>
-              <div class="comp-meta">
-                <span>📅 Batas daftar: <strong>${formatDateIndo(c.deadline)}</strong></span>
-                <span>🎓 Target: Mahasiswa Sem. 1–5</span>
-              </div>
-              <div class="comp-actions">
-                <button type="button" class="btn btn-outline" style="padding:8px 10px; font-size:13px;" onclick="openDetailModal('${c.id}')">Detail Poster</button>
-                <button type="button" class="btn btn-primary" style="padding:8px 10px; font-size:13px;" onclick="jumpToCompTeams('${c.id}')">Cari Tim</button>
-              </div>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function openDetailModal(compId) {
-      const c = state.competitions.find((x) => x.id === compId);
-      if (!c) return;
-
-      document.getElementById("detailBadge").textContent = c.category;
-      document.getElementById("detailOrg").textContent = c.org;
-      document.getElementById("detailTitle").textContent = c.title;
-      document.getElementById("detailDesc").textContent = c.desc;
-      document.getElementById("detailDeadline").textContent = formatDateIndo(c.deadline);
-      document.getElementById("detailScale").textContent = c.scale || "Nasional";
-
-      const linkEl = document.getElementById("detailRegisterLink");
-      linkEl.href = c.link || "#";
-
-      document.getElementById("detailPosterWrap").innerHTML = `
-        <img
-          src="${escapeHtml(c.poster)}"
-          alt="Poster ${escapeHtml(c.title)}"
-          data-fallbacks="${escapeHtml(c.fallbacks || "")}"
-          onerror="handleImgFallback(this, '${escapeHtml(c.title)}')"
-        />
-      `;
-
-      document.getElementById("detailFindTeamBtn").onclick = () => {
-        closeModal("detailModal");
-        jumpToCompTeams(c.id);
-      };
-
-      document.getElementById("detailModal").classList.remove("hidden");
-    }
-
-    function jumpToCompTeams(compId) {
-      switchTab("teams");
-      const filterSelect = document.getElementById("filterTeamComp");
-      filterSelect.value = compId;
-      renderTeams();
-    }
-
-    // ========== TEAM MATCHING ==========
-    function renderTeamDropdowns() {
-      const filterEl = document.getElementById("filterTeamComp");
-      const modalEl = document.getElementById("teamCompSelect");
-      const prevVal = filterEl.value || "ALL";
-
-      filterEl.innerHTML =
-        `<option value="ALL">Semua Lomba</option>` +
-        state.competitions.map((c) => `<option value="${c.id}">${escapeHtml(c.title)}</option>`).join("");
-      filterEl.value = prevVal;
-
-      modalEl.innerHTML = state.competitions
-        .map((c) => `<option value="${c.id}">${escapeHtml(c.title)}</option>`)
-        .join("");
-    }
-
-    function renderTeams() {
-      const selectedComp = document.getElementById("filterTeamComp").value;
-      const list = state.teams.filter((t) => selectedComp === "ALL" || t.compId === selectedComp);
-      const grid = document.getElementById("teamGrid");
-
-      if (list.length === 0) {
-        grid.innerHTML = `
-          <div style="grid-column:1/-1; background:#fff; border:1px solid var(--border); border-radius:16px; padding:32px; text-align:center;">
-            <p style="color:var(--text-muted); margin-bottom:12px;">Belum ada tim yang buka rekrutmen untuk lomba ini.</p>
-            <button type="button" class="btn btn-primary" onclick="openTeamModal()">Jadi yang Pertama Buat Tim</button>
-          </div>
-        `;
-        return;
+      function fmtDate(iso) {
+        if (!iso) return '-';
+        var m = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+        var p = String(iso).split('-');
+        return p.length === 3 ? (parseInt(p[2], 10) + ' ' + (m[parseInt(p[1], 10) - 1] || '') + ' ' + p[0]) : iso;
       }
 
-      grid.innerHTML = list
-        .map(
-          (t) => `
-          <div class="team-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <span class="badge badge-blue">${escapeHtml(t.compTitle)}</span>
-              <span class="badge ${t.slotsLeft > 0 ? "badge-teal" : "badge-amber"}">
-                ${t.slotsLeft > 0 ? `Butuh ${t.slotsLeft} orang` : "Slot Penuh"}
-              </span>
-            </div>
-            <div>
-              <h3 style="font-size:16px; font-weight:800;">Dicari: ${escapeHtml(t.roleNeeded)}</h3>
-              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Ketua: ${escapeHtml(t.leader)} (${escapeHtml(t.semester)})</div>
-            </div>
-            <p style="font-size:13px; color:var(--text-muted);">${escapeHtml(t.note)}</p>
-            <div style="margin-top:auto; padding-top:8px;">
-              ${
-                t.joined
-                  ? `<button type="button" class="btn btn-outline btn-block" disabled style="color:var(--success); border-color:#bbf7d0; background:#f0fdf4;">✓ Permintaan Gabung Terkirim</button>`
-                  : `<button type="button" class="btn btn-primary btn-block" ${t.slotsLeft <= 0 ? "disabled" : ""} onclick="joinTeam('${t.id}')">Ajukan Gabung Tim</button>`
+      var logoCount = 0;
+      function uinLogoSvg(w) {
+        logoCount += 1;
+        var h = Math.round(w * 0.95);
+        var g = 'ug' + logoCount, c = 'uc' + logoCount;
+        return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 200 190" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs><radialGradient id="' + g + '" cx="50%" cy="82%" r="68%"><stop offset="0%" stop-color="#00E1FF"/><stop offset="55%" stop-color="#0089C8"/><stop offset="100%" stop-color="#00528C"/></radialGradient>' +
+          '<clipPath id="' + c + '"><path d="M0 0 H200 V96 Q150 99 100 114 Q50 99 0 96 Z"/></clipPath></defs>' +
+          '<g clip-path="url(#' + c + ')"><circle cx="100" cy="108" r="70" fill="url(#' + g + ')"/></g>' +
+          '<ellipse cx="100" cy="84" rx="92" ry="30" transform="rotate(-2 100 84)" stroke="#B39700" stroke-width="4.2"/>' +
+          '<ellipse cx="96" cy="78" rx="76" ry="35" transform="rotate(36 96 78)" stroke="#B39700" stroke-width="4.4"/>' +
+          '<ellipse cx="106" cy="70" rx="78" ry="33" transform="rotate(-50 106 70)" stroke="#B39700" stroke-width="4.6"/>' +
+          '<path d="M10 94 Q55 96 100 112 Q145 96 190 94 L190 172 Q145 174 100 185 Q55 174 10 172 Z" fill="#FFF" stroke="#008000" stroke-width="5" stroke-linejoin="round"/>' +
+          '<g fill="#005A99"><path d="M31 117 H49 V146 C49 152 53 155 60 155 H68 V117 H86 V167 H56 C39 167 31 158 31 144 Z"/><rect x="93" y="117" width="18" height="50"/><path d="M118 117 H148 C163 117 171 126 171 140 V167 H153 V141 C153 135 149 131 142 131 H136 V167 H118 Z"/></g>' +
+          '<rect x="28" y="131" width="146" height="4.8" fill="#FFF"/></svg>';
+      }
+
+      function posterHtml(c, isDetail) {
+        var grad = 'linear-gradient(145deg,' + esc(c.color || '#1DA1F2') + ',#0F172A)';
+        var imgTag = c.dataUrl
+          ? '<img class="poster-img" src="' + esc(c.dataUrl) + '" alt="' + esc(c.title) + '" />'
+          : (c.file ? '<img class="poster-img" data-poster="' + esc(c.file) + '" alt="' + esc(c.title) + '" />' : '');
+        return '<div class="' + (isDetail ? 'detail-poster' : 'poster-box') + '"' + (isDetail ? ' data-action="lightbox" data-id="' + esc(c.id) + '"' : '') + '>' +
+          '<div class="poster-fallback" style="background:' + grad + ';">' +
+            '<span class="poster-fallback-tag">' + esc(c.scale || 'Nasional') + '</span>' +
+            '<span class="poster-fallback-title">' + esc(c.title) + '</span>' +
+          '</div>' + imgTag + (isDetail ? '<span class="zoom-tag">Klik perbesar</span>' : '') + '</div>';
+      }
+
+      function bindPosterImages() {
+        var imgs = document.querySelectorAll('img[data-poster]');
+        for (var i = 0; i < imgs.length; i++) {
+          (function (img) {
+            var file = img.getAttribute('data-poster');
+            if (!file) return;
+            var stage = 0;
+            img.addEventListener('error', function () {
+              if (stage === 0) {
+                stage = 1;
+                img.src = './' + encodeURIComponent(file);
+              } else {
+                img.style.display = 'none';
               }
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function openTeamModal() {
-      renderTeamDropdowns();
-      document.getElementById("teamModal").classList.remove("hidden");
-    }
-
-    function submitNewTeam(e) {
-      e.preventDefault();
-      const compId = document.getElementById("teamCompSelect").value;
-      const comp = state.competitions.find((c) => c.id === compId);
-      const roleNeeded = document.getElementById("teamRoleNeeded").value.trim();
-      const slotsLeft = parseInt(document.getElementById("teamSlots").value, 10);
-      const note = document.getElementById("teamNote").value.trim();
-
-      state.teams.unshift({
-        id: "team-" + Date.now(),
-        compId,
-        compTitle: comp ? comp.title : "Lomba UIN",
-        leader: state.user.name,
-        semester: state.user.semester,
-        roleNeeded,
-        slotsLeft,
-        note,
-        joined: false
-      });
-
-      addNotif(`Postingan cari tim untuk ${comp ? comp.title : "lomba"} berhasil ditayangkan.`);
-      saveData();
-      closeModal("teamModal");
-      e.target.reset();
-      renderAll();
-      showToast("Postingan cari tim berhasil dipublikasikan!");
-    }
-
-    function joinTeam(teamId) {
-      const team = state.teams.find((t) => t.id === teamId);
-      if (!team || team.joined || team.slotsLeft <= 0) return;
-
-      team.joined = true;
-      team.slotsLeft = Math.max(0, team.slotsLeft - 1);
-      addNotif(`Kamu mengajukan gabung ke tim ${team.leader} (${team.compTitle}) sebagai ${team.roleNeeded}.`);
-      saveData();
-      renderAll();
-      showToast(`Permintaan gabung ke tim ${team.leader} terkirim!`);
-    }
-
-    // ========== HMPS 2-STEP COMPETITION UPLOAD ==========
-    function toggleCustomCategory() {
-      const val = document.getElementById("compCatSelect").value;
-      document.getElementById("customCatGroup").classList.toggle("hidden", val !== "CUSTOM");
-    }
-
-    function goUploadStep(step) {
-      if (step === 2) {
-        const title = document.getElementById("compTitleInput").value.trim();
-        const org = document.getElementById("compOrgInput").value.trim();
-        const deadline = document.getElementById("compDeadlineInput").value;
-        const desc = document.getElementById("compDescInput").value.trim();
-        if (!title || !org || !deadline || !desc) {
-          showToast("Lengkapi info lomba di Langkah 1 dulu ya.");
-          return;
+            });
+            img.src = './posters/' + encodeURIComponent(file);
+          })(imgs[i]);
         }
       }
 
-      document.getElementById("uploadStep1").classList.toggle("hidden", step !== 1);
-      document.getElementById("uploadStep2").classList.toggle("hidden", step !== 2);
-      document.getElementById("stepPill1").classList.toggle("active", step === 1);
-      document.getElementById("stepPill2").classList.toggle("active", step === 2);
-    }
-
-    function handlePosterFileSelect(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        state.uploadedPosterDataUrl = ev.target.result;
-        showPosterPreview(state.uploadedPosterDataUrl);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function previewPosterUrl(url) {
-      if (url.trim()) {
-        state.uploadedPosterDataUrl = "";
-        showPosterPreview(url.trim());
+      function toast(msg) {
+        var host = document.getElementById('toast-root');
+        if (!host) return;
+        var el = document.createElement('div');
+        el.className = 'toast-pill';
+        el.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="#1DA1F2"><path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><span>' + esc(msg) + '</span>';
+        host.appendChild(el);
+        window.setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2800);
       }
-    }
 
-    function showPosterPreview(src) {
-      const img = document.getElementById("posterPreviewImg");
-      const empty = document.getElementById("posterPreviewEmpty");
-      img.src = src;
-      img.classList.remove("hidden");
-      empty.classList.add("hidden");
-    }
+      function openModal(html, cls) {
+        var r = document.getElementById('modal-root');
+        if (r) r.innerHTML = '<div class="modal-bg" data-action="close-modal-bg"><div class="modal-box ' + (cls || '') + '">' + html + '</div></div>';
+      }
+      function closeModal() {
+        var r = document.getElementById('modal-root');
+        if (r) r.innerHTML = '';
+      }
 
-    function submitNewCompetition(e) {
-      e.preventDefault();
-      const title = document.getElementById("compTitleInput").value.trim();
+      function filterList(list, q, f) {
+        var term = String(q || '').trim().toLowerCase();
+        return list.filter(function (c) {
+          if (term && c.title.toLowerCase().indexOf(term) === -1 && c.org.toLowerCase().indexOf(term) === -1) return false;
+          if (f.cats.length && !c.cats.some(function (k) { return f.cats.indexOf(k) !== -1; })) return false;
+          if (f.scales.length && f.scales.indexOf(c.scale) === -1) return false;
+          if (f.fees.length && f.fees.indexOf(c.feeType) === -1) return false;
+          return true;
+        });
+      }
+
+      function navbarHtml(title, isRoot, initials) {
+        return '<header class="navbar"><div class="nav-inner">' +
+          '<div class="nav-side">' + (isRoot
+            ? '<button type="button" class="nav-btn" data-action="toggle-menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>'
+            : '<button type="button" class="nav-btn" data-action="nav-back" aria-label="Kembali"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>'
+          ) + '</div>' +
+          '<div class="nav-title">' + esc(title) + '</div>' +
+          '<div class="nav-side right"><button type="button" class="nav-avatar" data-action="open-profile">' + esc(initials) + '</button></div>' +
+        '</div></header>';
+      }
+
+      function menuPopoverHtml() {
+        if (!ui.menuOpen) return '';
+        var notifs = state.auth.role === 'hmps' ? state.hmpsNotifs : state.studentNotifs;
+        var unread = notifs.filter(function (n) { return !n.read; }).length;
+        return '<div class="overlay-bg" data-action="close-overlays"></div>' +
+          '<div class="menu-pop">' +
+            '<button type="button" class="menu-item" data-action="go-notifs"><span class="menu-left"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1DA1F2"><path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><span>Notification</span></span>' + (unread ? '<span class="unread-badge">' + unread + '</span>' : '') + '</button>' +
+            '<button type="button" class="menu-item" data-action="go-saved"><span class="menu-left"><svg width="19" height="19" viewBox="0 0 24 24" fill="#1DA1F2"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><span>Saved</span></span></button>' +
+            '<button type="button" class="menu-item" data-action="ask-logout"><span class="menu-left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#1DA1F2" stroke-width="2.2"/><path d="M12 3h9v18h-9V3z" fill="#1DA1F2"/><path d="M9.5 12H6m0 0l2-2m-2 2l2 2" stroke="#1DA1F2" stroke-width="2.1" stroke-linecap="round"/></svg><span>Log Out</span></span></button>' +
+          '</div>';
+      }
+
+      function renderLogin() {
+        var isH = state.auth.loginMode === 'hmps';
+        return '<div class="auth-wrap"><div class="auth-card"><div class="auth-body">' +
+          '<div class="auth-logo">' + uinLogoSvg(106) + '</div>' +
+          '<h1 class="auth-title">' + (isH ? 'LOGIN PENGELOLA HMPS' : 'SSO UIN JAKARTA') + '</h1>' +
+          '<p class="auth-sub">' + (isH ? 'Silakan masuk menggunakan akun resmi Himpunan Mahasiswa (@gmail.com)' : 'Selamat Datang di SSO UIN Jakarta, Silakan Sign-in menggunakan akun (Single Sign-On) UIN Jakarta') + '</p>' +
+          '<form id="login-form" novalidate>' +
+            '<div class="auth-field"><label class="auth-label" for="lu">' + (isH ? 'Email Himpunan (@gmail.com)' : 'Username or NIM or email (@uinjkt.ac.id)') + '</label>' +
+            '<div class="auth-inp-wrap"><input id="lu" class="auth-inp" type="text" autocomplete="off" /></div></div>' +
+            '<div class="auth-field pw"><label class="auth-label" for="lp">Password</label>' +
+            '<div class="auth-inp-wrap"><input id="lp" class="auth-inp" type="' + (ui.showPw ? 'text' : 'password') + '" autocomplete="off" />' +
+            '<button type="button" class="eye-btn" data-action="toggle-pw" aria-label="Toggle Password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>' +
+            '<div class="forgot-row"><button type="button" class="forgot-link" data-action="forgot-pw">Forgot Password?</button></div>' +
+            (ui.authErr ? '<div class="auth-err">' + esc(ui.authErr) + '</div>' : '') +
+            '<button type="submit" class="btn-primary">Sign In</button>' +
+          '</form></div>' +
+          '<div class="auth-div"></div>' +
+          '<button type="button" class="auth-switch" data-action="switch-login" data-mode="' + (isH ? 'student' : 'hmps') + '">' +
+            (isH ? 'Masuk sebagai Mahasiswa (SSO UIN)' : 'Masuk sebagai Pengelola (HMPS)') +
+          '</button></div></div>';
+      }
+
+      function studentCardHtml(c) {
+        var saved = state.studentSaved.indexOf(c.id) !== -1;
+        var fCount = state.teams.filter(function (t) { return t.lombaId === c.id; }).length;
+        return '<article class="comp-card clickable" data-action="s-detail" data-id="' + esc(c.id) + '">' +
+          posterHtml(c, false) +
+          '<div class="comp-body"><div>' +
+            '<div class="comp-head"><div class="badges"><span class="badge ' + (c.scale === 'Internasional' ? 'int' : 'nas') + '">' + esc(c.scale) + '</span>' +
+              c.cats.slice(0, 2).map(function (k) { return '<span class="badge">' + esc(k) + '</span>'; }).join('') +
+            '</div><div class="icon-grp">' +
+              '<button type="button" class="ico-btn ' + (saved ? 'saved' : '') + '" data-action="s-save" data-id="' + esc(c.id) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="' + (saved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-3.5L5 20V5z"/></svg></button>' +
+              '<div class="kebab-wrap"><button type="button" class="ico-btn" data-action="kebab" data-id="' + esc(c.id) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>' +
+              (ui.kebabId === c.id ? '<div class="kebab-menu"><button type="button" class="kebab-item danger" data-action="open-report" data-id="' + esc(c.id) + '">Lapor Informasi Lomba</button></div>' : '') +
+              '</div></div></div>' +
+            '<h3 class="comp-title">' + esc(c.title) + '</h3>' +
+            '<p class="comp-org">' + esc(c.org) + '</p>' +
+          '</div>' +
+          '<div class="comp-meta"><span>' + esc(fmtDate(c.deadline)) + '</span>' +
+            '<div class="meta-grp"><span class="meta-item">&#128065; ' + c.views + '</span><span class="meta-item">&#128172; ' + fCount + '</span></div>' +
+          '</div></div></article>';
+      }
+
+      function renderStudent() {
+        var titles = { home: 'e-Semesta', detail: 'Detail Lomba', team: 'Forum Tim', saved: 'Saved', notifs: 'Notification', profile: 'Profile Page' };
+        var body = '';
+        if (ui.sView === 'home') {
+          var list = filterList(state.lombas.filter(function (c) { return c.status === 'tayang'; }), ui.sSearch, ui.sFilter);
+          if (ui.sSort === 'terpopuler') list.sort(function (a, b) { return b.views - a.views; });
+          else if (ui.sSort === 'deadline') list.sort(function (a, b) { return String(a.deadline).localeCompare(String(b.deadline)); });
+          else list.sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); });
+          var fc = ui.sFilter.cats.length + ui.sFilter.scales.length + ui.sFilter.fees.length;
+          body = '<main class="container"><div class="toolbar"><div class="toolbar-left">' +
+            '<div class="search-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
+            '<input id="s-search" class="search-inp" value="' + esc(ui.sSearch) + '" placeholder="Cari lomba..." /></div>' +
+            '<button type="button" class="btn-filter" data-action="open-filter" data-scope="student">Filter' + (fc ? ' (' + fc + ')' : '') + '</button>' +
+          '</div></div>' +
+          '<div class="results-row"><span id="s-count" class="count-txt">' + list.length + ' Lomba Tersedia</span>' +
+            '<select id="s-sort" class="sort-sel"><option value="terbaru"' + (ui.sSort === 'terbaru' ? ' selected' : '') + '>Terbaru</option><option value="deadline"' + (ui.sSort === 'deadline' ? ' selected' : '') + '>Deadline Terdekat</option><option value="terpopuler"' + (ui.sSort === 'terpopuler' ? ' selected' : '') + '>Terpopuler</option></select>' +
+          '</div>' +
+          '<div id="s-grid">' + (list.length ? '<div class="grid-2">' + list.map(studentCardHtml).join('') + '</div>' : '<div class="empty">Tidak ada lomba yang sesuai.</div>') + '</div></main>';
+        } else if (ui.sView === 'detail') {
+          var c = state.lombas.find(function (x) { return x.id === ui.activeLomba; });
+          if (!c) body = '<main class="container"><div class="empty">Lomba tidak ditemukan.</div></main>';
+          else {
+            var teams = state.teams.filter(function (t) { return t.lombaId === c.id; });
+            var saved = state.studentSaved.indexOf(c.id) !== -1;
+            body = '<main class="container"><div class="detail-split">' +
+              '<div class="surface">' + posterHtml(c, true) +
+                '<div class="badges" style="margin-bottom:8px;"><span class="badge nas">' + esc(c.scale) + '</span><span class="badge warn">' + esc(c.feeType) + '</span>' + c.cats.map(function (k) { return '<span class="badge">' + esc(k) + '</span>'; }).join('') + '</div>' +
+                '<h1 style="font-size:19px;margin:0 0 4px;">' + esc(c.title) + '</h1>' +
+                '<p style="font-size:12.5px;color:#6B7280;margin:0 0 12px;">' + esc(c.org) + ' &bull; ' + c.views + ' tayangan</p>' +
+                '<div class="info-row"><span class="info-k">Deadline</span><span class="info-v">' + esc(fmtDate(c.deadline)) + '</span></div>' +
+                '<div class="info-row"><span class="info-k">Biaya</span><span class="info-v">' + esc(c.feeText || c.feeType) + '</span></div>' +
+                '<div class="info-row"><span class="info-k">Kontak PIC</span><span class="info-v">' + esc(c.cp || '-') + '</span></div>' +
+                '<div class="info-row"><span class="info-k">Pendaftaran</span><span class="info-v">' + (c.link ? '<a href="' + esc(c.link) + '" target="_blank" rel="noopener" style="color:#1DA1F2;text-decoration:underline;">Buka Link</a>' : '-') + '</span></div>' +
+                '<div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">' +
+                  '<button type="button" class="btn-primary" style="height:40px;" data-action="s-save" data-id="' + esc(c.id) + '">' + (saved ? 'Tersimpan di Saved' : 'Simpan Lomba') + '</button>' +
+                  '<button type="button" class="btn-soft" style="background:#FEE2E2;color:#DC2626;" data-action="open-report" data-id="' + esc(c.id) + '">Lapor Informasi Lomba</button>' +
+                '</div></div>' +
+              '<div><div class="surface" style="margin-bottom:16px;"><h2 style="font-size:15.5px;margin:0 0 6px;">Deskripsi Lomba</h2><p style="font-size:13.5px;color:#374151;margin:0;">' + esc(c.desc) + '</p></div>' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;"><h2 style="font-size:16.5px;margin:0;">Forum Pencarian Rekan Tim (' + teams.length + ')</h2><button type="button" class="btn-add" style="height:36px;padding:0 14px;" data-action="open-new-team" data-id="' + esc(c.id) + '">+ Buat Forum Tim</button></div>' +
+                (teams.length ? teams.map(function (t) {
+                  var full = t.members.length >= t.max;
+                  return '<div class="team-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">' +
+                    '<div style="display:flex;align-items:center;gap:10px;"><div class="avatar-sm">' + esc(t.leader.slice(0, 2).toUpperCase()) + '</div><div><strong style="font-size:14px;">' + esc(t.leader) + '</strong><div style="font-size:12px;color:#6B7280;">' + esc(t.prodi) + '</div></div></div>' +
+                    '<span class="badge">' + t.members.length + '/' + t.max + ' Anggota</span></div>' +
+                    '<div style="font-size:14.5px;font-weight:700;color:#1DA1F2;margin-bottom:4px;">' + esc(t.title) + '</div>' +
+                    '<p style="font-size:13px;color:#374151;margin:0 0 8px;">' + esc(t.desc) + '</p>' +
+                    '<div class="badges">' + t.roles.map(function (r) { return '<span class="badge">' + esc(r) + '</span>'; }).join('') + '</div>' +
+                    '<div class="team-btns"><button type="button" class="btn-chat" data-action="chat-team" data-id="' + esc(t.id) + '">Tanya via chat</button>' +
+                    (t.isOwner
+                      ? '<button type="button" class="btn-join" data-action="open-team" data-id="' + esc(t.id) + '">Kelola Tim</button>'
+                      : (t.applied ? '<button type="button" class="btn-join" disabled>Menunggu</button>' : (full ? '<button type="button" class="btn-join" disabled>Penuh</button>' : '<button type="button" class="btn-join" data-action="open-join" data-id="' + esc(t.id) + '">Ajukan Bergabung</button>'))
+                    ) + '</div></div>';
+                }).join('') : '<div class="empty">Belum ada forum tim pada lomba ini.</div>') +
+              '</div></div></main>';
+          }
+        } else if (ui.sView === 'team') {
+          var t = state.teams.find(function (x) { return x.id === ui.activeTeam; });
+          if (!t) body = '<main class="container"><div class="empty">Tim tidak ditemukan.</div></main>';
+          else {
+            var full = t.members.length >= t.max;
+            body = '<main class="container" style="max-width:720px;"><div class="seg-bar two">' +
+              '<button type="button" class="seg-btn ' + (ui.teamTab === 'info' ? 'active' : '') + '" data-action="team-tab" data-tab="info">Informasi Tim</button>' +
+              '<button type="button" class="seg-btn ' + (ui.teamTab === 'kandidat' ? 'active' : '') + '" data-action="team-tab" data-tab="kandidat">Kandidat (' + t.applicants.length + ')</button></div>' +
+              (ui.teamTab === 'info'
+                ? '<div class="surface"><h2 style="font-size:18px;color:#1DA1F2;margin:0 0 6px;">' + esc(t.title) + '</h2><p style="font-size:13.5px;color:#374151;">' + esc(t.desc) + '</p>' +
+                  '<div style="font-size:13px;font-weight:700;margin:14px 0 8px;">Anggota (' + t.members.length + '/' + t.max + ')</div>' +
+                  t.members.map(function (m) { return '<div class="info-row"><strong>' + esc(m.name) + '</strong><span class="badge">' + esc(m.role) + '</span></div>'; }).join('') + '</div>'
+                : '<div class="surface"><h2 style="font-size:16px;margin:0 0 12px;">Kandidat Pelamar</h2>' +
+                  (t.applicants.length ? t.applicants.map(function (a) {
+                    return '<div style="padding:12px;border:1px solid #E5E7EB;border-radius:12px;margin-bottom:10px;">' +
+                      '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>' + esc(a.name) + '</strong><span class="badge ' + (a.status === 'Diterima' ? 'ok' : (a.status === 'Ditolak' ? 'warn' : '')) + '">' + esc(a.status) + '</span></div>' +
+                      '<div style="font-size:12px;color:#6B7280;margin:2px 0 6px;">' + esc(a.prodi) + ' &bull; ' + esc(a.role) + '</div>' +
+                      '<p style="font-size:13px;margin:0 0 8px;">"' + esc(a.note) + '"</p>' +
+                      (t.isOwner && a.status === 'Menunggu' ? '<div style="display:flex;gap:8px;"><button type="button" class="act-pill pub" style="flex:1;" ' + (full ? 'disabled' : '') + ' data-action="decide-app" data-team="' + esc(t.id) + '" data-app="' + esc(a.id) + '" data-dec="Diterima">Terima</button><button type="button" class="act-pill del" style="flex:1;" data-action="decide-app" data-team="' + esc(t.id) + '" data-app="' + esc(a.id) + '" data-dec="Ditolak">Tolak</button></div>' : '') +
+                    '</div>';
+                  }).join('') : '<div class="empty">Belum ada pelamar.</div>') + '</div>'
+              ) + '</main>';
+          }
+        } else if (ui.sView === 'saved') {
+          var sv = state.lombas.filter(function (c) { return c.status === 'tayang' && state.studentSaved.indexOf(c.id) !== -1; });
+          body = '<main class="container"><h2 style="font-size:17px;margin:0 0 14px;">Saved (' + sv.length + ')</h2>' + (sv.length ? '<div class="grid-2">' + sv.map(studentCardHtml).join('') + '</div>' : '<div class="empty">Belum ada lomba tersimpan.</div>') + '</main>';
+        } else if (ui.sView === 'notifs') {
+          body = '<main class="container" style="max-width:720px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h2 style="font-size:17px;margin:0;">Notification</h2><button type="button" style="font-size:13px;font-weight:700;color:#1DA1F2;" data-action="read-all">Tandai dibaca</button></div>' +
+            (state.studentNotifs.length ? state.studentNotifs.map(function (n) {
+              return '<div class="notif-card ' + (n.read ? '' : 'unread') + '" style="cursor:pointer;" data-action="open-notif" data-id="' + esc(n.id) + '">' + (n.read ? '' : '<span class="dot"></span>') + '<div><strong style="font-size:13.5px;">' + esc(n.title) + '</strong><p style="font-size:12.5px;color:#4B5563;margin:4px 0;">' + esc(n.msg) + '</p><span style="font-size:11px;color:#9CA3AF;">' + esc(n.time) + '</span></div></div>';
+            }).join('') : '<div class="empty">Belum ada notifikasi.</div>') + '</main>';
+        } else if (ui.sView === 'profile') {
+          var p = state.studentProfile;
+          body = '<main class="container" style="max-width:480px;"><div class="surface">' +
+            '<div style="text-align:center;margin-bottom:18px;"><div class="avatar-sm" style="width:68px;height:68px;font-size:22px;margin:0 auto 10px;">' + esc(p.initials) + '</div><h1 style="font-size:17px;margin:0;">' + esc(p.name) + '</h1></div>' +
+            '<div class="fg"><label class="fl">Nama Lengkap</label><div class="readonly">' + esc(p.name) + '</div></div>' +
+            '<div class="fg"><label class="fl">NIM</label><div class="readonly">' + esc(p.nim) + '</div></div>' +
+            '<div class="fg"><label class="fl">Program Studi</label><div class="readonly">' + esc(p.prodi) + '</div></div>' +
+            '<div class="fg"><label class="fl">Semester</label><div class="readonly">' + esc(p.semester) + '</div></div>' +
+            '<div class="fg" style="margin:0;"><label class="fl">Email UIN</label><div class="readonly" style="color:#1DA1F2;">' + esc(p.email) + '</div></div>' +
+          '</div></main>';
+        }
+        return '<div class="shell">' + navbarHtml(titles[ui.sView] || 'e-Semesta', ui.sView === 'home', state.studentProfile.initials) + menuPopoverHtml() + (ui.kebabId ? '<div class="overlay-bg" data-action="close-overlays"></div>' : '') + body + '</div>';
+      }
+
+      function hmpsCardHtml(c) {
+        var fCount = state.teams.filter(function (t) { return t.lombaId === c.id; }).length;
+        var saved = state.hmpsSaved.indexOf(c.id) !== -1;
+        var acts = c.status === 'tayang'
+          ? '<button type="button" class="act-pill edit" data-action="h-edit" data-id="' + esc(c.id) + '">Edit</button><button type="button" class="act-pill arch" data-action="h-status" data-id="' + esc(c.id) + '" data-st="arsip">Arsipkan</button><button type="button" class="act-pill del" data-action="h-del" data-id="' + esc(c.id) + '">Hapus</button>'
+          : (c.status === 'draft'
+            ? '<button type="button" class="act-pill edit" data-action="h-edit" data-id="' + esc(c.id) + '">Edit</button><button type="button" class="act-pill pub" data-action="h-status" data-id="' + esc(c.id) + '" data-st="tayang">Publikasikan</button><button type="button" class="act-pill del" data-action="h-del" data-id="' + esc(c.id) + '">Hapus</button>'
+            : '<button type="button" class="act-pill pub" data-action="h-status" data-id="' + esc(c.id) + '" data-st="tayang">Tayangkan Ulang</button><button type="button" class="act-pill del" data-action="h-del" data-id="' + esc(c.id) + '">Hapus</button>'
+          );
+        return '<article class="comp-card">' + posterHtml(c, false) + '<div class="comp-body"><div>' +
+          '<div class="comp-head"><div class="badges"><span class="badge nas">' + esc(c.scale) + '</span>' + c.cats.slice(0, 2).map(function (k) { return '<span class="badge">' + esc(k) + '</span>'; }).join('') + '</div>' +
+          '<div class="icon-grp"><button type="button" class="ico-btn ' + (saved ? 'saved' : '') + '" data-action="h-save" data-id="' + esc(c.id) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="' + (saved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-3.5L5 20V5z"/></svg></button>' +
+          '<div class="kebab-wrap"><button type="button" class="ico-btn" data-action="kebab" data-id="' + esc(c.id) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>' +
+          (ui.kebabId === c.id ? '<div class="kebab-menu"><button type="button" class="kebab-item" data-action="h-edit" data-id="' + esc(c.id) + '">Edit</button><button type="button" class="kebab-item danger" data-action="h-del" data-id="' + esc(c.id) + '">Hapus</button></div>' : '') + '</div></div></div>' +
+          '<h3 class="comp-title">' + esc(c.title) + '</h3><p class="comp-org">' + esc(c.org) + '</p>' +
+          '<div class="comp-meta"><span>' + esc(fmtDate(c.deadline)) + '</span><div class="meta-grp"><span>&#128065; ' + c.views + '</span><span>&#128172; ' + fCount + '</span></div></div>' +
+        '</div><div class="act-row">' + acts + '</div></div></article>';
+      }
+
+      function renderHmps() {
+        var titles = { dashboard: 'Dashboard HMPS', form: ui.editId ? 'Edit Lomba' : 'Tambah Lomba', saved: 'Saved', notifs: 'Notification', profile: 'Profile Page' };
+        var body = '';
+        if (ui.hView === 'dashboard') {
+          var tCnt = state.lombas.filter(function (c) { return c.status === 'tayang'; }).length;
+          var dCnt = state.lombas.filter(function (c) { return c.status === 'draft'; }).length;
+          var aCnt = state.lombas.filter(function (c) { return c.status === 'arsip'; }).length;
+          var list = filterList(state.lombas.filter(function (c) { return c.status === ui.hTab; }), ui.hSearch, ui.hFilter);
+          var fc = ui.hFilter.cats.length + ui.hFilter.scales.length + ui.hFilter.fees.length;
+          body = '<main class="container"><div class="kpi-grid"><div class="kpi-card"><div class="kpi-lbl">Lomba Tayang</div><div class="kpi-val">' + tCnt + '</div></div><div class="kpi-card"><div class="kpi-lbl">Draft</div><div class="kpi-val">' + dCnt + '</div></div></div>' +
+            '<div class="seg-bar"><button type="button" class="seg-btn ' + (ui.hTab === 'tayang' ? 'active' : '') + '" data-action="h-tab" data-tab="tayang">Tayang (' + tCnt + ')</button><button type="button" class="seg-btn ' + (ui.hTab === 'draft' ? 'active' : '') + '" data-action="h-tab" data-tab="draft">Draft (' + dCnt + ')</button><button type="button" class="seg-btn ' + (ui.hTab === 'arsip' ? 'active' : '') + '" data-action="h-tab" data-tab="arsip">Arsip (' + aCnt + ')</button></div>' +
+            '<div class="toolbar"><div class="toolbar-left"><div class="search-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="h-search" class="search-inp" value="' + esc(ui.hSearch) + '" placeholder="Cari lomba..." /></div>' +
+            '<button type="button" class="btn-filter" data-action="open-filter" data-scope="hmps">Filter' + (fc ? ' (' + fc + ')' : '') + '</button></div><button type="button" class="btn-add" data-action="h-new">+ Tambah Lomba</button></div>' +
+            '<div id="h-grid">' + (list.length ? '<div class="grid-2">' + list.map(hmpsCardHtml).join('') + '</div>' : '<div class="empty">Tidak ada lomba pada tab ini.</div>') + '</div></main>';
+        } else if (ui.hView === 'form') {
+          var d = ui.draft;
+          var s1 = '<form id="f-s1"><div class="fg"><label class="fl">Poster Lomba</label><input id="f-file" type="file" accept="image/*" style="display:none;" />' +
+            (d.dataUrl || d.file
+              ? '<div style="text-align:center;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:12px;">' + posterHtml({ id: 'prev', title: d.title || 'Poster', scale: d.scale, file: d.file, dataUrl: d.dataUrl, color: '#1DA1F2' }, false) + '<div style="margin-top:10px;display:flex;justify-content:center;gap:8px;"><button type="button" class="act-pill pub" data-action="pick-file">Ganti Poster</button><button type="button" class="act-pill del" data-action="rm-file">Hapus</button></div></div>'
+              : '<div class="upload-zone" data-action="pick-file"><strong style="font-size:14px;">Upload Poster Lomba</strong><span style="font-size:12px;opacity:0.9;">PNG / JPG</span></div>') + '</div>' +
+            '<div class="fg"><label class="fl">Judul Lomba*</label><input name="title" required class="inp" value="' + esc(d.title) + '" /></div>' +
+            '<div class="fg"><label class="fl">Penyelenggara*</label><input name="org" required class="inp" value="' + esc(d.org) + '" /></div>' +
+            '<div class="fg"><label class="fl">Skala Lomba*</label><div class="scale-grid"><button type="button" class="scale-btn ' + (d.scale === 'Nasional' ? 'active' : '') + '" data-action="set-scale" data-val="Nasional">Nasional</button><button type="button" class="scale-btn ' + (d.scale === 'Internasional' ? 'active' : '') + '" data-action="set-scale" data-val="Internasional">Internasional</button></div></div>' +
+            '<div class="fg"><label class="fl">Deskripsi Singkat*</label><textarea name="desc" required rows="3" class="inp">' + esc(d.desc) + '</textarea></div>' +
+            '<button type="submit" class="btn-primary">Lanjutkan ke Detail</button></form>';
+          var s2 = '<form id="f-s2"><div class="fg"><label class="fl">Kategori Lomba*</label><div class="check-grid">' +
+            state.categories.map(function (k) { return '<label class="chk-lbl box"><input type="checkbox" data-action="f-cat" value="' + esc(k) + '"' + (d.cats.indexOf(k) !== -1 ? ' checked' : '') + ' /><span>' + esc(k) + '</span></label>'; }).join('') + '</div>' +
+            (ui.addJenis
+              ? '<div class="inline-jenis"><input id="new-jenis" value="' + esc(ui.newJenis) + '" placeholder="Contoh: Data Science, Robotics..." /><button type="button" class="act-pill pub" data-action="save-jenis">Tambah</button><button type="button" class="act-pill" style="background:#E5E7EB;" data-action="cancel-jenis">Batal</button></div>'
+              : '<button type="button" class="btn-jenis" data-action="open-jenis">+ Tambah Jenis Lomba</button>') + '</div>' +
+            '<div class="form-2"><div class="fg"><label class="fl">Jenis Biaya</label><select name="feeType" class="inp"><option value="Gratis"' + (d.feeType === 'Gratis' ? ' selected' : '') + '>Gratis</option><option value="Berbayar"' + (d.feeType === 'Berbayar' ? ' selected' : '') + '>Berbayar</option></select></div>' +
+            '<div class="fg"><label class="fl">Nominal Biaya</label><input name="feeText" class="inp" value="' + esc(d.feeText) + '" placeholder="Rp50.000 / Gratis" /></div></div>' +
+            '<div class="form-2"><div class="fg"><label class="fl">Deadline*</label><input name="deadline" type="date" required class="inp" value="' + esc(d.deadline) + '" /></div>' +
+            '<div class="fg"><label class="fl">Kontak PIC</label><input name="cp" class="inp" value="' + esc(d.cp) + '" /></div></div>' +
+            '<div class="fg"><label class="fl">Link Pendaftaran</label><input name="link" class="inp" value="' + esc(d.link) + '" placeholder="https://..." /></div>' +
+            '<button type="button" class="btn-primary" style="margin-bottom:8px;" data-action="save-lomba" data-st="tayang">Publikasikan Lomba</button>' +
+            '<div class="modal-2"><button type="button" class="btn-soft" data-action="save-lomba" data-st="draft">Simpan Draft</button><button type="button" class="btn-grey" style="height:40px;" data-action="f-stage" data-stage="1">Kembali</button></div></form>';
+          body = '<div class="form-wrap"><div class="surface"><div class="seg-bar two"><button type="button" class="seg-btn ' + (ui.formStage === 1 ? 'active' : '') + '" data-action="f-stage" data-stage="1">Info &amp; Poster</button><button type="button" class="seg-btn ' + (ui.formStage === 2 ? 'active' : '') + '" data-action="f-stage" data-stage="2">Detail &amp; Deadline</button></div>' + (ui.formStage === 1 ? s1 : s2) + '</div></div>';
+        } else if (ui.hView === 'saved') {
+          var sv = state.lombas.filter(function (c) { return state.hmpsSaved.indexOf(c.id) !== -1; });
+          body = '<main class="container"><h2 style="font-size:17px;margin:0 0 14px;">Saved (' + sv.length + ')</h2>' + (sv.length ? '<div class="grid-2">' + sv.map(hmpsCardHtml).join('') + '</div>' : '<div class="empty">Belum ada lomba tersimpan.</div>') + '</main>';
+        } else if (ui.hView === 'notifs') {
+          body = '<main class="container" style="max-width:720px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h2 style="font-size:17px;margin:0;">Notification</h2><button type="button" style="font-size:13px;font-weight:700;color:#1DA1F2;" data-action="read-all">Tandai dibaca</button></div>' +
+            (state.hmpsNotifs.length ? state.hmpsNotifs.map(function (n) {
+              return '<div class="notif-card ' + (n.read ? '' : 'unread') + '">' + (n.read ? '' : '<span class="dot"></span>') + '<div><strong style="font-size:13.5px;">' + esc(n.title) + '</strong><p style="font-size:12.5px;color:#4B5563;margin:4px 0;">' + esc(n.msg) + '</p><span style="font-size:11px;color:#9CA3AF;">' + esc(n.time) + '</span></div></div>';
+            }).join('') : '<div class="empty">Belum ada laporan masuk.</div>') + '</main>';
+        } else if (ui.hView === 'profile') {
+          var p = state.hmpsProfile;
+          body = '<main class="container" style="max-width:480px;"><div class="surface">' +
+            '<div style="text-align:center;margin-bottom:18px;"><div class="avatar-sm" style="width:68px;height:68px;font-size:22px;background:#0F172A;color:#FFF;margin:0 auto 10px;">' + esc(p.initials) + '</div><h1 style="font-size:17px;margin:0;">' + esc(p.name) + '</h1></div>' +
+            '<div class="fg"><label class="fl">Nama Himpunan</label><div class="readonly">' + esc(p.name) + '</div></div>' +
+            '<div class="fg"><label class="fl">Fakultas</label><div class="readonly">' + esc(p.fakultas) + '</div></div>' +
+            '<div class="fg"><label class="fl">Email Himpunan</label><div class="readonly" style="color:#1DA1F2;">' + esc(p.email) + '</div></div>' +
+            '<div class="fg" style="margin:0;"><label class="fl">Status</label><div class="readonly" style="color:#047857;">' + esc(p.status) + '</div></div>' +
+          '</div></main>';
+        }
+        return '<div class="shell">' + navbarHtml(titles[ui.hView] || 'Dashboard HMPS', ui.hView === 'dashboard', state.hmpsProfile.initials) + menuPopoverHtml() + (ui.kebabId ? '<div class="overlay-bg" data-action="close-overlays"></div>' : '') + body + '</div>';
+      }
+
+      function syncS1() {
+        var f = document.getElementById('f-s1');
+        if (!f || !ui.draft) return;
+        var fd = new FormData(f);
+        ui.draft.title = String(fd.get('title') || '');
+        ui.draft.org = String(fd.get('org') || '');
+        ui.draft.desc = String(fd.get('desc') || '');
+      }
+      function syncS2() {
+        var f = document.getElementById('f-s2');
+        if (!f || !ui.draft) return;
+        var fd = new FormData(f);
+        ui.draft.feeType = String(fd.get('feeType') || 'Berbayar');
+        ui.draft.feeText = String(fd.get('feeText') || '');
+        ui.draft.deadline = String(fd.get('deadline') || '');
+        ui.draft.cp = String(fd.get('cp') || '');
+        ui.draft.link = String(fd.get('link') || '');
+      }
+
+      function render() {
+        var app = document.getElementById('app');
+        if (!app) return;
+        try {
+          if (!state.auth.role) app.innerHTML = renderLogin();
+          else if (state.auth.role === 'hmps') app.innerHTML = renderHmps();
+          else app.innerHTML = renderStudent();
+          bindPosterImages();
+        } catch (err) {
+          app.innerHTML = '<div style="padding:24px;font-family:sans-serif;color:#DC2626;"><h3>Terjadi kesalahan render</h3><pre>' + esc(err && err.message ? err.message : String(err)) + '</pre></div>';
+        }
+      }
+
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest('[data-action]');
+        if (!el) return;
+        var act = el.getAttribute('data-action');
+        var id = el.getAttribute('data-id');
+
+        if (act === 'close-modal-bg') { if (e.target === el) closeModal(); return; }
+        if (act === 'close-modal') { closeModal(); return; }
+        if (act === 'close-overlays') { ui.menuOpen = false; ui.kebabId = null; render(); return; }
+        if (act === 'toggle-pw') {
+          var u = document.getElementById('lu'), p = document.getElementById('lp');
+          var uv = u ? u.value : '', pv = p ? p.value : '';
+          ui.showPw = !ui.showPw; render();
+          if (document.getElementById('lu')) document.getElementById('lu').value = uv;
+          if (document.getElementById('lp')) document.getElementById('lp').value = pv;
+          return;
+        }
+        if (act === 'forgot-pw') { toast('Hubungi Pustipanda UIN Jakarta untuk reset password.'); return; }
+        if (act === 'switch-login') { state.auth.loginMode = el.getAttribute('data-mode'); ui.authErr = ''; ui.showPw = false; saveState(); render(); return; }
+        if (act === 'toggle-menu') { ui.menuOpen = !ui.menuOpen; ui.kebabId = null; render(); return; }
+        if (act === 'nav-back') {
+          ui.menuOpen = false; ui.kebabId = null;
+          if (state.auth.role === 'hmps') ui.hView = 'dashboard';
+          else ui.sView = ui.sView === 'team' ? 'detail' : 'home';
+          render(); return;
+        }
+        if (act === 'open-profile') { ui.menuOpen = false; if (state.auth.role === 'hmps') ui.hView = 'profile'; else ui.sView = 'profile'; render(); return; }
+        if (act === 'go-notifs') { ui.menuOpen = false; if (state.auth.role === 'hmps') ui.hView = 'notifs'; else ui.sView = 'notifs'; render(); return; }
+        if (act === 'go-saved') { ui.menuOpen = false; if (state.auth.role === 'hmps') ui.hView = 'saved'; else ui.sView = 'saved'; render(); return; }
+        if (act === 'ask-logout') {
+          ui.menuOpen = false; render();
+          openModal('<div style="display:flex;justify-content:center;margin-bottom:12px;">' + uinLogoSvg(82) + '</div><h2 style="font-size:17px;margin:0 0 18px;">Apakah Anda Yakin<br/>Untuk Logout</h2><div style="display:flex;flex-direction:column;gap:10px;"><button type="button" class="btn-primary" data-action="do-logout">Logout</button><button type="button" class="btn-grey" data-action="close-modal">Batal</button></div>', 'logout');
+          return;
+        }
+        if (act === 'do-logout') { state.auth.role = null; ui.authErr = ''; saveState(); closeModal(); render(); return; }
+        if (act === 'kebab') { ui.kebabId = ui.kebabId === id ? null : id; ui.menuOpen = false; render(); return; }
+        if (act === 'open-filter') {
+          var sc = el.getAttribute('data-scope'), f = sc === 'hmps' ? ui.hFilter : ui.sFilter;
+          openModal('<div class="modal-head"><strong style="font-size:16px;">Filter Lomba</strong><button type="button" style="font-size:22px;" data-action="close-modal">&times;</button></div>' +
+            '<form id="filter-form" data-scope="' + esc(sc) + '"><div class="fl">Kategori Lomba</div><div class="check-grid" style="margin-bottom:12px;">' +
+            state.categories.map(function (k) { return '<label class="chk-lbl"><input type="checkbox" name="fc" value="' + esc(k) + '"' + (f.cats.indexOf(k) !== -1 ? ' checked' : '') + ' /><span>' + esc(k) + '</span></label>'; }).join('') +
+            '</div><div class="fl">Skala Lomba</div><div class="check-grid" style="margin-bottom:12px;">' +
+            ['Nasional', 'Internasional'].map(function (s) { return '<label class="chk-lbl"><input type="checkbox" name="fs" value="' + s + '"' + (f.scales.indexOf(s) !== -1 ? ' checked' : '') + ' /><span>' + s + '</span></label>'; }).join('') +
+            '</div><div class="fl">Jenis Biaya</div><div class="check-grid" style="margin-bottom:16px;">' +
+            ['Gratis', 'Berbayar'].map(function (b) { return '<label class="chk-lbl"><input type="checkbox" name="fb" value="' + b + '"' + (f.fees.indexOf(b) !== -1 ? ' checked' : '') + ' /><span>' + b + '</span></label>'; }).join('') +
+            '</div><div class="modal-2"><button type="button" class="btn-soft" data-action="reset-filter" data-scope="' + esc(sc) + '">Atur Ulang</button><button type="submit" class="btn-primary" style="height:40px;">Terapkan</button></div></form>');
+          return;
+        }
+        if (act === 'reset-filter') {
+          if (el.getAttribute('data-scope') === 'hmps') ui.hFilter = { cats: [], scales: [], fees: [] };
+          else ui.sFilter = { cats: [], scales: [], fees: [] };
+          closeModal(); render(); return;
+        }
+        if (act === 'open-report') {
+          ui.kebabId = null; render();
+          openModal('<div class="modal-head"><strong style="font-size:16px;">Lapor Informasi Lomba</strong><button type="button" style="font-size:22px;" data-action="close-modal">&times;</button></div>' +
+            '<form id="report-form" data-id="' + esc(id) + '"><div class="fg"><label class="fl">Jenis Kendala*</label><input name="issue" required class="inp" placeholder="Isi kendala yang ditemui" /></div>' +
+            '<div class="fg"><label class="fl">Catatan Tambahan</label><textarea name="note" rows="3" class="inp" placeholder="Jelaskan kendala..."></textarea></div>' +
+            '<div class="modal-2"><button type="button" class="btn-soft" data-action="close-modal">Batal</button><button type="submit" class="btn-primary" style="height:40px;">Kirim Laporan</button></div></form>');
+          return;
+        }
+        if (act === 'lightbox') {
+          var lc = state.lombas.find(function (x) { return x.id === id; });
+          if (!lc) return;
+          var r = document.getElementById('modal-root');
+          if (r) {
+            r.innerHTML = '<div class="lightbox-bg" data-action="close-modal-bg"><div class="lightbox-box"><button type="button" class="lightbox-close" data-action="close-modal">&times;</button>' +
+              (lc.dataUrl ? '<img src="' + esc(lc.dataUrl) + '" alt="' + esc(lc.title) + '" />' : '<img data-poster="' + esc(lc.file) + '" alt="' + esc(lc.title) + '" />') +
+              '<div style="color:#FFF;margin-top:10px;font-size:13px;font-weight:600;">' + esc(lc.title) + '</div></div></div>';
+            bindPosterImages();
+          }
+          return;
+        }
+
+        // Student
+        if (act === 's-detail') {
+          var item = state.lombas.find(function (x) { return x.id === id; });
+          if (item) { item.views += 1; saveState(); }
+          ui.kebabId = null; ui.activeLomba = id; ui.sView = 'detail'; render(); window.scrollTo(0, 0); return;
+        }
+        if (act === 's-save') {
+          var idx = state.studentSaved.indexOf(id);
+          if (idx !== -1) { state.studentSaved.splice(idx, 1); toast('Dihapus dari Saved.'); }
+          else { state.studentSaved.push(id); toast('Disimpan ke Saved!'); }
+          saveState(); render(); return;
+        }
+        if (act === 'chat-team') {
+          var tm = state.teams.find(function (x) { return x.id === id; });
+          if (tm) { toast('Membuka Outlook ke ' + tm.email); window.location.href = 'mailto:' + tm.email + '?subject=' + encodeURIComponent('Tanya Tim ' + tm.title); }
+          return;
+        }
+        if (act === 'open-team') { ui.activeTeam = id; ui.teamTab = 'info'; ui.sView = 'team'; render(); window.scrollTo(0, 0); return; }
+        if (act === 'team-tab') { ui.teamTab = el.getAttribute('data-tab'); render(); return; }
+        if (act === 'open-new-team') {
+          openModal('<div class="modal-head"><strong style="font-size:16px;">Buat Forum Tim</strong><button type="button" style="font-size:22px;" data-action="close-modal">&times;</button></div>' +
+            '<form id="new-team-form" data-id="' + esc(id) + '"><div class="fg"><label class="fl">Nama Tim*</label><input name="title" required class="inp" /></div>' +
+            '<div class="fg"><label class="fl">Role Dicari (koma)*</label><input name="roles" required class="inp" placeholder="UI Designer, Frontend" /></div>' +
+            '<div class="fg"><label class="fl">Deskripsi*</label><textarea name="desc" required rows="3" class="inp"></textarea></div>' +
+            '<div class="modal-2"><button type="button" class="btn-soft" data-action="close-modal">Batal</button><button type="submit" class="btn-primary" style="height:40px;">Buat Tim</button></div></form>');
+          return;
+        }
+        if (act === 'open-join') {
+          var jt = state.teams.find(function (x) { return x.id === id; });
+          if (!jt) return;
+          openModal('<div class="modal-head"><strong style="font-size:16px;">Ajukan Bergabung</strong><button type="button" style="font-size:22px;" data-action="close-modal">&times;</button></div>' +
+            '<form id="join-form" data-id="' + esc(id) + '"><div class="fg"><label class="fl">Role</label><select name="role" class="inp">' + jt.roles.map(function (r) { return '<option>' + esc(r) + '</option>'; }).join('') + '</select></div>' +
+            '<div class="fg"><label class="fl">Perkenalan Singkat*</label><textarea name="note" required rows="3" class="inp"></textarea></div>' +
+            '<div class="modal-2"><button type="button" class="btn-soft" data-action="close-modal">Batal</button><button type="submit" class="btn-primary" style="height:40px;">Kirim</button></div></form>');
+          return;
+        }
+        if (act === 'decide-app') {
+          var dt = state.teams.find(function (x) { return x.id === el.getAttribute('data-team'); });
+          var da = dt && dt.applicants.find(function (x) { return x.id === el.getAttribute('data-app'); });
+          var dec = el.getAttribute('data-dec');
+          if (dt && da) {
+            da.status = dec;
+            if (dec === 'Diterima') dt.members.push({ name: da.name, prodi: da.prodi, role: da.role });
+            saveState(); render(); toast('Data Berhasil Diperbarui!');
+          }
+          return;
+        }
+        if (act === 'read-all') {
+          (state.auth.role === 'hmps' ? state.hmpsNotifs : state.studentNotifs).forEach(function (n) { n.read = true; });
+          saveState(); render(); return;
+        }
+        if (act === 'open-notif') {
+          var nf = state.studentNotifs.find(function (x) { return x.id === id; });
+          if (nf) {
+            nf.read = true; saveState();
+            if (nf.teamId) { ui.activeLomba = nf.lombaId; ui.activeTeam = nf.teamId; ui.teamTab = 'kandidat'; ui.sView = 'team'; }
+            else if (nf.lombaId) { ui.activeLomba = nf.lombaId; ui.sView = 'detail'; }
+            render();
+          }
+          return;
+        }
+
+        // HMPS
+        if (act === 'h-tab') { ui.hTab = el.getAttribute('data-tab'); render(); return; }
+        if (act === 'h-save') {
+          var hi = state.hmpsSaved.indexOf(id);
+          if (hi !== -1) state.hmpsSaved.splice(hi, 1); else state.hmpsSaved.push(id);
+          saveState(); render(); toast('Data Berhasil Diperbarui!'); return;
+        }
+        if (act === 'h-status') {
+          var hc = state.lombas.find(function (x) { return x.id === id; });
+          if (hc) { hc.status = el.getAttribute('data-st'); saveState(); render(); toast('Data Berhasil Diperbarui!'); }
+          return;
+        }
+        if (act === 'h-del') {
+          state.lombas = state.lombas.filter(function (x) { return x.id !== id; });
+          ui.kebabId = null; saveState(); render(); toast('Data Berhasil Diperbarui!'); return;
+        }
+        if (act === 'h-new') {
+          ui.editId = null; ui.formStage = 1; ui.addJenis = false;
+          ui.draft = { title: '', org: state.hmpsProfile.name, file: '', dataUrl: '', scale: 'Nasional', cats: [], feeType: 'Berbayar', feeText: '', deadline: '2026-12-20', cp: '', link: '', desc: '', color: '#1DA1F2' };
+          ui.hView = 'form'; render(); return;
+        }
+        if (act === 'h-edit') {
+          var ec = state.lombas.find(function (x) { return x.id === id; });
+          if (!ec) return;
+          ui.editId = id; ui.formStage = 1; ui.addJenis = false; ui.kebabId = null;
+          ui.draft = { title: ec.title, org: ec.org, file: ec.file, dataUrl: ec.dataUrl, scale: ec.scale, cats: ec.cats.slice(), feeType: ec.feeType, feeText: ec.feeText, deadline: ec.deadline, cp: ec.cp, link: ec.link, desc: ec.desc, color: ec.color };
+          ui.hView = 'form'; render(); return;
+        }
+        if (act === 'f-stage') { if (ui.formStage === 1) syncS1(); else syncS2(); ui.formStage = parseInt(el.getAttribute('data-stage'), 10); render(); return; }
+        if (act === 'pick-file') { var fi = document.getElementById('f-file'); if (fi) fi.click(); return; }
+        if (act === 'rm-file') { syncS1(); ui.draft.dataUrl = ''; ui.draft.file = ''; render(); return; }
+        if (act === 'set-scale') { syncS1(); ui.draft.scale = el.getAttribute('data-val'); render(); return; }
+        if (act === 'open-jenis') { syncS2(); ui.addJenis = true; ui.newJenis = ''; render(); return; }
+        if (act === 'cancel-jenis') { syncS2(); ui.addJenis = false; render(); return; }
+        if (act === 'save-jenis') {
+          syncS2();
+          var jv = String((document.getElementById('new-jenis') || {}).value || '').trim();
+          if (jv) {
+            if (state.categories.indexOf(jv) === -1) state.categories.push(jv);
+            if (ui.draft.cats.indexOf(jv) === -1) ui.draft.cats.push(jv);
+            saveState(); toast('Data Berhasil Diperbarui!');
+          }
+          ui.addJenis = false; render(); return;
+        }
+        if (act === 'save-lomba') {
+          syncS2();
+          var d = ui.draft, st = el.getAttribute('data-st');
+          if (!d.title.trim()) { ui.formStage = 1; render(); toast('Judul lomba wajib diisi.'); return; }
+          if (!d.cats.length) { toast('Pilih minimal 1 kategori.'); return; }
+          var obj = { title: d.title.trim(), org: d.org.trim(), file: d.file, dataUrl: d.dataUrl, scale: d.scale, cats: d.cats.slice(), feeType: d.feeType, feeText: d.feeText, deadline: d.deadline, cp: d.cp, link: d.link, desc: d.desc, color: d.color || '#1DA1F2', status: st };
+          if (ui.editId) {
+            var ex = state.lombas.find(function (x) { return x.id === ui.editId; });
+            if (ex) Object.assign(ex, obj);
+          } else {
+            state.lombas.unshift(Object.assign({ id: 'l-' + Date.now(), views: 0, createdAt: new Date().toISOString().slice(0, 10) }, obj));
+          }
+          saveState(); ui.hTab = st; ui.hView = 'dashboard'; render(); toast('Data Berhasil Diperbarui!'); return;
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        if (e.target.id === 's-search') {
+          ui.sSearch = e.target.value;
+          var list = filterList(state.lombas.filter(function (c) { return c.status === 'tayang'; }), ui.sSearch, ui.sFilter);
+          var g = document.getElementById('s-grid'), cnt = document.getElementById('s-count');
+          if (g) { g.innerHTML = list.length ? '<div class="grid-2">' + list.map(studentCardHtml).join('') + '</div>' : '<div class="empty">Tidak ada lomba yang sesuai.</div>'; bindPosterImages(); }
+          if (cnt) cnt.textContent = list.length + ' Lomba Tersedia';
+        } else if (e.target.id === 'h-search') {
+          ui.hSearch = e.target.value;
+          var hl = filterList(state.lombas.filter(function (c) { return c.status === ui.hTab; }), ui.hSearch, ui.hFilter);
+          var hg = document.getElementById('h-grid');
+          if (hg) { hg.innerHTML = hl.length ? '<div class="grid-2">' + hl.map(hmpsCardHtml).join('') + '</div>' : '<div class="empty">Tidak ada lomba pada tab ini.</div>'; bindPosterImages(); }
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        if (e.target.id === 's-sort') { ui.sSort = e.target.value; render(); return; }
+        if (e.target.id === 'f-file') {
+          var f = e.target.files && e.target.files[0];
+          if (!f) return;
+          syncS1();
+          var fr = new FileReader();
+          fr.onload = function (ev) { ui.draft.dataUrl = String(ev.target.result || ''); ui.draft.file = ''; render(); };
+          fr.readAsDataURL(f);
+        }
+        if (e.target.getAttribute('data-action') === 'f-cat') {
+          syncS2();
+          var v = e.target.value, ix = ui.draft.cats.indexOf(v);
+          if (ix !== -1) ui.draft.cats.splice(ix, 1); else ui.draft.cats.push(v);
+          render();
+        }
+      });
+
+      document.addEventListener('submit', function (e) {
+        if (e.target.id === 'login-form') {
+          e.preventDefault();
+          var u = String((document.getElementById('lu') || {}).value || '').trim().toLowerCase();
+          var p = String((document.getElementById('lp') || {}).value || '').trim();
+          var isH = state.auth.loginMode === 'hmps';
+          var okS = !isH && (u === 'contoh' || u === 'contoh@mhs.uinjkt.ac.id' || u === 'rangga.aditya25@mhs.uinjkt.ac.id') && p === '1234';
+          var okH = isH && (u === 'contoh' || u === 'contoh@gmail.com' || u === 'himsi.uinjkt@gmail.com') && p === '1234';
+          if (!okS && !okH) { ui.authErr = 'Username/Email atau Password salah.'; render(); return; }
+          ui.authErr = ''; state.auth.role = isH ? 'hmps' : 'student'; ui.sView = 'home'; ui.hView = 'dashboard';
+          saveState(); render(); return;
+        }
+        if (e.target.id === 'filter-form') {
+          e.preventDefault();
+          var tgt = e.target.getAttribute('data-scope') === 'hmps' ? ui.hFilter : ui.sFilter;
+          tgt.cats = Array.from(e.target.querySelectorAll('input[name="fc"]:checked')).map(function (i) { return i.value; });
+          tgt.scales = Array.from(e.target.querySelectorAll('input[name="fs"]:checked')).map(function (i) { return i.value; });
+          tgt.fees = Array.from(e.target.querySelectorAll('input[name="fb"]:checked')).map(function (i) { return i.value; });
+          closeModal(); render(); return;
+        }
+        if (e.target.id === 'report-form') {
+          e.preventDefault();
+          var lc = state.lombas.find(function (x) { return x.id === e.target.getAttribute('data-id'); });
+          var fd = new FormData(e.target);
+          state.hmpsNotifs.unshift({ id: 'hn-' + Date.now(), title: 'Laporan: ' + (lc ? lc.title : 'Lomba'), msg: String(fd.get('issue') || '') + ' — ' + String(fd.get('note') || ''), time: 'Baru saja', read: false });
+          saveState(); closeModal(); toast('Data Berhasil Diperbarui!'); return;
+        }
+        if (e.target.id === 'f-s1') { e.preventDefault(); syncS1(); ui.formStage = 2; render(); return; }
+        if (e.target.id === 'new-team-form') {
+          e.preventDefault();
+          var fd = new FormData(e.target), sp = state.studentProfile;
+          state.teams.unshift({
+            id: 't-' + Date.now(), lombaId: e.target.getAttribute('data-id'), title: String(fd.get('title') || ''), leader: sp.name, prodi: sp.prodi, email: sp.email, isOwner: true, max: 3,
+            roles: String(fd.get('roles') || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+            desc: String(fd.get('desc') || ''), members: [{ name: sp.name, prodi: sp.prodi, role: 'Ketua Tim' }], applicants: [], applied: false
+          });
+          saveState(); closeModal(); render(); toast('Data Berhasil Diperbarui!'); return;
+        }
+        if (e.target.id === 'join-form') {
+          e.preventDefault();
+          var jt = state.teams.find(function (x) { return x.id === e.target.getAttribute('data-id'); });
+          if (jt) {
+            var fd = new FormData(e.target), sp = state.studentProfile;
+            jt.applied = true;
+            jt.applicants.push({ id: 'a-' + Date.now(), name: sp.name, prodi: sp.prodi, email: sp.email, role: String(fd.get('role') || 'Anggota'), note: String(fd.get('note') || ''), status: 'Menunggu' });
+            saveState(); closeModal(); render(); toast('Data Berhasil Diperbarui!');
+          }
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
