@@ -821,7 +821,7 @@
     (function () {
       'use strict';
 
-      var STORAGE_KEY = 'esemesta_portal_v15';
+      var STORAGE_KEY = 'esemesta_portal_v19';
       var memStore = {};
       var safeStorage = {
         get: function (k) {
@@ -1521,7 +1521,7 @@
           var u = String((document.getElementById('lu') || {}).value || '').trim().toLowerCase();
           var p = String((document.getElementById('lp') || {}).value || '').trim();
           var isH = state.auth.loginMode === 'hmps';
-          var okS = !isH && (u === 'contoh' || u === 'contoh@mhs.uinjkt.ac.id' || u === 'rangga.aditya25@mhs.uinjkt.ac.id') && p === '1234';
+          var okS = !isH && (u === 'contoh' || u === 'contoh@mhs.uinjkt.ac.id' || u === 'contoh@mhs.uinjkt.ac.id') && p === '1234';
           var okH = isH && (u === 'contoh' || u === 'contoh@gmail.com' || u === 'himsi.uinjkt@gmail.com') && p === '1234';
           if (!okS && !okH) { ui.authErr = 'Username/Email atau Password salah.'; render(); return; }
           ui.authErr = ''; state.auth.role = isH ? 'hmps' : 'student'; ui.sView = 'home'; ui.hView = 'dashboard';
