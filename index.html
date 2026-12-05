@@ -2,297 +2,1826 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#383838" />
-  <title>e-Semesta — Portal Lomba &amp; Pencarian Rekan Tim</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e semesta — Portal Lomba & Partner Tim UIN Jakarta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* =========================================================================
-       1. DESIGN TOKENS & GLOBAL RESET (IPHONE SAFARI OVERFLOW-SAFE)
-       ========================================================================= */
     :root {
-      --primary: #1DA1F2;
-      --primary-hover: #1684C8;
-      --primary-soft: #E8F5FE;
-      --dark-bar: #383838;
-      --bg-page: #F5F7FA;
-      --bg-login: #F3F4F6;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #F3F4F6;
-      --text-main: #111827;
-      --text-body: #374151;
-      --text-muted: #6B7280;
-      --border: #E5E7EB;
-      --border-strong: #D1D5DB;
-      --grey-btn: #8E8E93;
-      --orange: #F97316;
-      --red-soft: #FEE2E2;
-      --red-text: #DC2626;
-      --green-soft: #ECFDF5;
-      --green-text: #047857;
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.12);
-      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.18);
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --primary: #0f4c81;
+      --primary-hover: #0b3b66;
+      --primary-soft: #e8f1fa;
+      --accent: #0ea5a4;
+      --accent-soft: #e6f7f7;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
-    }
-
-    html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      min-height: 100vh;
-      line-height: 1.5;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      -webkit-text-size-adjust: 100%;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    h1, h2, h3, h4, p {
-      margin: 0;
-    }
-
-    button, input, textarea, select {
+    button, input, select, textarea {
       font-family: inherit;
+      font-size: 14px;
     }
 
-    button {
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      color: inherit;
-      padding: 0;
-    }
+    .hidden { display: none !important; }
 
-    button:disabled {
-      cursor: not-allowed;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    /* =========================================================================
-       2. FLOATING TOAST (TOP-CENTER WHITE PILL + BLUE BELL)
-       ========================================================================= */
-    .toast-host {
-      position: fixed;
-      top: calc(16px + env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 240;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      pointer-events: none;
-      width: max-content;
-      max-width: calc(100vw - 28px);
-    }
-
-    .toast-item {
-      background-color: #FFFFFF;
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 11px 20px;
-      box-shadow: var(--shadow-md);
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-      pointer-events: auto;
-      animation: toastIn 0.2s ease-out;
-    }
-
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* =========================================================================
-       3. EXACT FIGMA LOGIN SCREENS (NO DEMO BOX, NO RESET BUTTON)
-       ========================================================================= */
-    .auth-screen {
+    /* ========== LOGIN SCREEN ========== */
+    .auth-wrapper {
       min-height: 100vh;
-      width: 100%;
-      max-width: 100%;
-      background-color: var(--bg-login);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+      padding: 24px 16px;
+      background: radial-gradient(circle at top right, #e8f1fa 0%, #f6f8fb 55%, #e6f7f7 100%);
     }
 
     .auth-card {
       width: 100%;
-      max-width: 400px;
-      background-color: #FFFFFF;
-      border-radius: 24px;
-      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
-      overflow: hidden;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
     }
 
-    .auth-body {
-      padding: 36px 32px 26px;
-    }
-
-    .auth-logo {
+    .brand-row {
       display: flex;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .auth-title {
-      font-size: 21px;
-      font-weight: 800;
-      color: #000000;
-      text-align: center;
-      text-transform: uppercase;
-      letter-spacing: 0.01em;
-      margin-bottom: 10px;
-    }
-
-    .auth-subtitle {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      text-align: center;
-      line-height: 1.5;
-      margin-bottom: 26px;
-      padding: 0 2px;
-    }
-
-    .auth-group {
+      align-items: center;
+      gap: 12px;
       margin-bottom: 20px;
     }
 
-    .auth-group.is-pw {
-      margin-bottom: 8px;
-    }
-
-    .auth-label {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .auth-input-wrap {
-      position: relative;
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary-soft);
       display: flex;
       align-items: center;
-    }
-
-    .auth-input {
-      width: 100%;
-      border: none;
-      border-bottom: 1.5px solid #D1D5DB;
-      border-radius: 0;
-      background: transparent;
-      padding: 6px 32px 7px 0;
-      font-size: 15px;
-      color: var(--text-main);
-      outline: none;
-      transition: border-color 0.15s;
-    }
-
-    .auth-input:focus {
-      border-bottom-color: var(--primary);
-    }
-
-    .auth-eye-btn {
-      position: absolute;
-      right: 0;
-      bottom: 6px;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
       justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       padding: 4px;
     }
 
-    .auth-eye-btn:hover {
-      color: var(--text-main);
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
     }
 
-    .auth-forgot-row {
-      text-align: left;
-      margin-bottom: 18px;
-    }
-
-    .auth-forgot-link {
+    .brand-sub {
       font-size: 12px;
-      font-weight: 500;
-      color: var(--primary);
+      color: var(--text-muted);
     }
 
-    .auth-forgot-link:hover {
-      text-decoration: underline;
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 20px;
     }
 
-    .auth-error {
-      font-size: 12.5px;
+    .role-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 9px;
       font-weight: 600;
-      color: var(--red-text);
-      margin-bottom: 14px;
-      text-align: left;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.2s;
     }
 
-    .auth-divider {
-      width: 100%;
-      height: 1px;
-      background-color: var(--border);
-    }
-
-    .auth-switch-btn {
-      width: 100%;
-      padding: 20px 16px;
-      text-align: center;
-      font-size: 15.5px;
-      font-weight: 500;
+    .role-tab.active {
+      background: var(--surface);
       color: var(--primary);
-      background-color: #FFFFFF;
-      transition: background-color 0.15s;
+      box-shadow: var(--shadow-sm);
     }
 
-    .auth-switch-btn:hover {
-      background-color: #F8FCFF;
+    .form-group {
+      margin-bottom: 14px;
     }
 
-    /* =========================================================================
-       4. SHARED BUTTONS
-       ========================================================================= */
-    .btn-pill-primary {
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .input {
       width: 100%;
-      height: 44px;
-      border-radius: 999px;
-      background-color: var(--primary);
-      color: #FFFFFF;
-      font-size: 14.5px;
-      font-weight: 700;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .error-text {
+      font-size: 12px;
+      color: var(--danger);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #0d908f;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .nav-brand .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+    }
+
+    .nav-brand span {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
       gap: 6px;
-      padding: 0 18px;
-      transition: background-color 0.15s;
     }
 
-    .btn-pill-primary:hover {
-      background-color: var(--primary-hover);
+    .nav-link {
+      border: none;
+      background: transparent;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
     }
 
-    .btn-pill-grey {
+    .nav-link:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px 5px 6px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .profile-pill:hover {
+      background: var(--surface-soft);
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-meta {
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .profile-name {
+      font-size: 13px;
+      font-weight: 700;
+      max-width: 130px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .profile-role {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .dropdown-panel {
+      position: absolute;
+      top: 48px;
+      right: 0;
+      width: 320px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      z-index: 60;
+      overflow: hidden;
+    }
+
+    .dropdown-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .notif-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .notif-item {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13px;
+    }
+
+    .notif-item.unread {
+      background: #f8fbff;
+    }
+
+    .notif-time {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Mobile nav bar */
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 8px 14px;
+      gap: 6px;
+      overflow-x: auto;
+      background: #fff;
+    }
+
+    /* ========== MAIN CONTAINER ========== */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #0f4c81 0%, #1565a8 60%, #0ea5a4 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-banner h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner p {
+      font-size: 14px;
+      opacity: 0.92;
+      max-width: 600px;
+    }
+
+    /* 2 KPI CARDS ONLY */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .kpi-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon.teal {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* FILTER TOOLBAR */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      max-width: 380px;
+    }
+
+    .chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* COMPETITION CARDS */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+    }
+
+    .comp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .comp-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .poster-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #eef2f7;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .comp-card:hover .poster-wrap img {
+      transform: scale(1.03);
+    }
+
+    .poster-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(145deg, #e8f1fa 0%, #dbeafe 100%);
+      color: var(--primary);
+    }
+
+    .poster-fallback strong {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .poster-fallback small {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .poster-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .comp-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .comp-org {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .comp-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .comp-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .comp-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* TEAM MATCHING CARDS */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .team-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-blue { background: var(--primary-soft); color: var(--primary); }
+    .badge-teal { background: var(--accent-soft); color: #0f766e; }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-amber { background: var(--warning-soft); color: var(--warning); }
+
+    /* 2-STEP HMPS FORM */
+    .wizard-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .step-pill {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+    }
+
+    .step-pill.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .poster-preview-box {
+      width: 100%;
+      max-height: 300px;
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: var(--bg);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .poster-preview-box img {
+      max-height: 250px;
+      max-width: 100%;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 80;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .modal-detail-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .modal-poster {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: #eef2f7;
+    }
+
+    .modal-poster img {
+      width: 100%;
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 100;
+      animation: fadeUp 0.25s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-nav { display: flex; }
+      .profile-meta { display: none; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .modal-detail-grid { grid-template-columns: 1fr; }
+      .hero-banner { padding: 20px; }
+      .hero-banner h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <section id="authView" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand-row">
+        <div class="brand-logo">
+          <img
+            src="posters/logo-uin.png"
+            alt="Logo UIN"
+            data-fallbacks="logo-uin.png|posters/logo uin.png|logo.png"
+            onerror="handleImgFallback(this, 'UIN')"
+          />
+        </div>
+        <div>
+          <div class="brand-title">e semesta</div>
+          <div class="brand-sub">Portal Lomba & Cari Partner Tim · UIN Jakarta</div>
+        </div>
+      </div>
+
+      <div class="role-tabs">
+        <button type="button" class="role-tab active" id="tabMahasiswa" onclick="setLoginRole('mahasiswa')">Mahasiswa (SSO)</button>
+        <button type="button" class="role-tab" id="tabHmps" onclick="setLoginRole('hmps')">Akun HMPS</button>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label id="labelIdentity" for="loginIdentity">Email SSO UIN / NIM</label>
+          <input id="loginIdentity" class="input" type="text" placeholder="contoh: nama@mhs.uinjkt.ac.id atau 1251440044" required />
+          <div id="identityHint" class="hint-text">Khusus mahasiswa aktif UIN Syarif Hidayatullah Jakarta (Semester 1–5).</div>
+        </div>
+
+        <div class="form-group" id="semesterGroup">
+          <label for="loginSemester">Semester Saat Ini</label>
+          <select id="loginSemester" class="input">
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3" selected>Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="loginName">Nama Tampilan / Himpunan</label>
+          <input id="loginName" class="input" type="text" placeholder="contoh: Rangga Aditya" required />
+        </div>
+
+        <div id="loginError" class="error-text hidden"></div>
+
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 8px;">Masuk ke Beranda</button>
+      </form>
+
+      <div style="margin-top: 14px; text-align: center;">
+        <button type="button" class="btn btn-ghost" style="font-size: 12px;" onclick="quickDemoLogin()">
+          Coba Masuk Cepat (Demo Mahasiswa Sem. 3)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN APP ==================== -->
+  <div id="appView" class="hidden">
+    <header class="navbar">
+      <div class="navbar-inner">
+        <!-- Menu Kiri (Terpisah dari Profil) -->
+        <div class="nav-left">
+          <div class="nav-brand" onclick="switchTab('home')">
+            <div class="brand-logo">
+              <img
+                src="posters/logo-uin.png"
+                alt="e semesta"
+                data-fallbacks="logo-uin.png|posters/logo uin.png|logo.png"
+                onerror="handleImgFallback(this, 'eS')"
+              />
+            </div>
+            <span>e semesta</span>
+          </div>
+
+          <nav class="nav-links" aria-label="Menu Utama">
+            <button type="button" class="nav-link active" data-nav="home" onclick="switchTab('home')">Info Lomba</button>
+            <button type="button" class="nav-link" data-nav="teams" onclick="switchTab('teams')">Cari Partner Tim</button>
+            <button type="button" class="nav-link hidden" id="navUploadDesktop" data-nav="upload" onclick="switchTab('upload')">+ Upload Lomba</button>
+          </nav>
+        </div>
+
+        <!-- Kanan: Notifikasi & Profil -->
+        <div class="nav-right">
+          <button type="button" class="icon-btn" onclick="toggleNotifDropdown()" aria-label="Notifikasi">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span id="notifBadge" class="notif-badge hidden">0</span>
+          </button>
+
+          <button type="button" class="profile-pill" onclick="toggleProfileDropdown()">
+            <div id="userAvatar" class="avatar">RA</div>
+            <div class="profile-meta">
+              <div id="userNameText" class="profile-name">Mahasiswa</div>
+              <div id="userRoleText" class="profile-role">Semester 3</div>
+            </div>
+          </button>
+
+          <!-- Dropdown Notifikasi -->
+          <div id="notifDropdown" class="dropdown-panel hidden">
+            <div class="dropdown-header">
+              <span>Notifikasi</span>
+              <button type="button" class="btn-ghost" style="border:none;font-size:12px;cursor:pointer;" onclick="markAllRead()">Tandai dibaca</button>
+            </div>
+            <div id="notifList" class="notif-list"></div>
+          </div>
+
+          <!-- Dropdown Profil -->
+          <div id="profileDropdown" class="dropdown-panel hidden" style="width: 230px;">
+            <div style="padding: 14px; border-bottom: 1px solid var(--border);">
+              <div id="dropName" style="font-weight: 700; font-size: 14px;">-</div>
+              <div id="dropEmail" style="font-size: 12px; color: var(--text-muted); word-break: break-all;">-</div>
+            </div>
+            <div style="padding: 8px;">
+              <button type="button" class="btn btn-outline btn-block" style="font-size: 13px;" onclick="logout()">Ganti Akun / Keluar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <div class="mobile-nav">
+        <button type="button" class="nav-link active" data-nav="home" onclick="switchTab('home')">Info Lomba</button>
+        <button type="button" class="nav-link" data-nav="teams" onclick="switchTab('teams')">Cari Partner Tim</button>
+        <button type="button" class="nav-link hidden" id="navUploadMobile" data-nav="upload" onclick="switchTab('upload')">+ Upload Lomba</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- ==================== TAB 1: HOME / INFO LOMBA ==================== -->
+      <section id="tabHome">
+        <div class="hero-banner">
+          <div>
+            <h1>Temukan Lomba Resmi & Partner Tim di UIN Jakarta</h1>
+            <p>Informasi kompetisi terkurasi dari HMPS dan kampus nasional, khusus mendukung mahasiswa hingga Semester 5 untuk berprestasi bareng tim yang pas.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn" style="background:#fff; color:var(--primary);" onclick="switchTab('teams')">Cari Partner Tim</button>
+            <button type="button" id="heroUploadBtn" class="btn hidden" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.35);" onclick="switchTab('upload')">+ Publikasi Lomba</button>
+          </div>
+        </div>
+
+        <!-- 2 KPI Summary Cards (Tanpa Rekap Insight) -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Lomba Aktif Terbuka</div>
+              <div id="kpiCompCount" class="kpi-value">0</div>
+              <div class="kpi-sub">Terverifikasi dari HMPS & Nasional</div>
+            </div>
+            <div class="kpi-icon">🏆</div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Tim Mencari Anggota</div>
+              <div id="kpiTeamCount" class="kpi-value">0</div>
+              <div class="kpi-sub">Terbuka untuk Mahasiswa Semester 1–5</div>
+            </div>
+            <div class="kpi-icon teal">🤝</div>
+          </div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="toolbar">
+          <div class="search-box">
+            <input id="searchComp" class="input" type="text" placeholder="Cari nama lomba, penyelenggara, atau kategori..." oninput="renderCompetitions()" />
+          </div>
+          <div id="categoryChips" class="chips"></div>
+        </div>
+
+        <!-- Grid Lomba -->
+        <div id="compGrid" class="comp-grid"></div>
+      </section>
+
+      <!-- ==================== TAB 2: CARI PARTNER TIM ==================== -->
+      <section id="tabTeams" class="hidden">
+        <div class="section-head">
+          <div>
+            <h2>Cari Partner Tim</h2>
+            <p style="font-size: 13px; color: var(--text-muted);">Gabung tim yang sudah terbentuk atau buat lowongan baru untuk lomba incaranmu.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openTeamModal()">+ Buat Postingan Cari Tim</button>
+        </div>
+
+        <div class="toolbar">
+          <select id="filterTeamComp" class="input" style="max-width: 320px;" onchange="renderTeams()">
+            <option value="ALL">Semua Lomba</option>
+          </select>
+        </div>
+
+        <div id="teamGrid" class="team-grid"></div>
+      </section>
+
+      <!-- ==================== TAB 3: UPLOAD LOMBA (HMPS - 2 STEP) ==================== -->
+      <section id="tabUpload" class="hidden">
+        <div class="wizard-card">
+          <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 6px;">Publikasi Lomba Baru (HMPS)</h2>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">Cukup 2 langkah ringkas — langsung tayang di beranda mahasiswa.</p>
+
+          <div class="step-indicator">
+            <div id="stepPill1" class="step-pill active">1. Informasi Lomba</div>
+            <div id="stepPill2" class="step-pill">2. Poster & Publikasi</div>
+          </div>
+
+          <form id="uploadCompForm" onsubmit="submitNewCompetition(event)">
+            <!-- Step 1 -->
+            <div id="uploadStep1">
+              <div class="form-group">
+                <label for="compTitleInput">Nama Lomba</label>
+                <input id="compTitleInput" class="input" type="text" placeholder="contoh: IONIC 2026" required />
+              </div>
+
+              <div class="form-group">
+                <label for="compOrgInput">Penyelenggara / HMPS</label>
+                <input id="compOrgInput" class="input" type="text" placeholder="contoh: HIMSI UIN Syarif Hidayatullah Jakarta" required />
+              </div>
+
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="form-group">
+                  <label for="compCatSelect">Kategori</label>
+                  <select id="compCatSelect" class="input" onchange="toggleCustomCategory()">
+                    <option value="IT & Digital">IT & Digital</option>
+                    <option value="Bisnis & Essay">Bisnis & Essay</option>
+                    <option value="Sains & Pertanian">Sains & Pertanian</option>
+                    <option value="Desain & UI/UX">Desain & UI/UX</option>
+                    <option value="CUSTOM">+ Kategori Custom...</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="compDeadlineInput">Batas Pendaftaran</label>
+                  <input id="compDeadlineInput" class="input" type="date" required />
+                </div>
+              </div>
+
+              <div id="customCatGroup" class="form-group hidden">
+                <label for="compCustomCat">Nama Kategori Custom</label>
+                <input id="compCustomCat" class="input" type="text" placeholder="contoh: Cyber Security / Data Science" />
+              </div>
+
+              <div class="form-group">
+                <label for="compDescInput">Deskripsi Singkat & Syarat</label>
+                <textarea id="compDescInput" class="input" rows="3" placeholder="Jelaskan cabang lomba, skala (Nasional/Regional), dan benefit peserta..." required></textarea>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="button" class="btn btn-primary" onclick="goUploadStep(2)">Lanjut ke Poster →</button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div id="uploadStep2" class="hidden">
+              <div class="poster-preview-box">
+                <img id="posterPreviewImg" class="hidden" alt="Preview Poster" />
+                <div id="posterPreviewEmpty" style="font-size: 13px; color: var(--text-muted); padding: 28px 0;">
+                  Preview poster akan tampil di sini
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="compPosterFile">Upload File Poster (JPG/PNG)</label>
+                <input id="compPosterFile" class="input" type="file" accept="image/*" onchange="handlePosterFileSelect(event)" />
+              </div>
+
+              <div class="form-group">
+                <label for="compPosterUrl">Atau Path Poster di GitHub (opsional)</label>
+                <input id="compPosterUrl" class="input" type="text" placeholder="contoh: posters/nama-lomba.png" oninput="previewPosterUrl(this.value)" />
+              </div>
+
+              <div class="form-group">
+                <label for="compLinkInput">Link Pendaftaran / Guidebook</label>
+                <input id="compLinkInput" class="input" type="url" placeholder="https://..." />
+              </div>
+
+              <div style="display:flex; justify-content:space-between; gap:10px;">
+                <button type="button" class="btn btn-outline" onclick="goUploadStep(1)">← Kembali</button>
+                <button type="submit" class="btn btn-accent">Publikasikan Lomba Sekarang</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL DETAIL LOMBA ==================== -->
+  <div id="detailModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'detailModal')">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <span id="detailBadge" class="badge badge-blue">Kategori</span>
+        <button type="button" class="btn btn-ghost" onclick="closeModal('detailModal')">✕ Tutup</button>
+      </div>
+      <div class="modal-detail-grid">
+        <div class="modal-poster" id="detailPosterWrap"></div>
+        <div>
+          <div id="detailOrg" style="font-size:13px; font-weight:700; color:var(--accent); margin-bottom:4px;"></div>
+          <h2 id="detailTitle" style="font-size:22px; font-weight:800; margin-bottom:10px;"></h2>
+          <p id="detailDesc" style="font-size:14px; color:var(--text-muted); margin-bottom:16px;"></p>
+
+          <div style="background:var(--surface-soft); padding:12px 14px; border-radius:12px; font-size:13px; margin-bottom:18px; display:flex; flex-direction:column; gap:6px;">
+            <div><strong>Batas Daftar:</strong> <span id="detailDeadline"></span></div>
+            <div><strong>Target Peserta:</strong> Mahasiswa Aktif (prioritas Sem. 1–5)</div>
+            <div><strong>Skala:</strong> <span id="detailScale"></span></div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="detailFindTeamBtn" class="btn btn-primary">Cari / Gabung Tim Lomba Ini</button>
+            <a id="detailRegisterLink" href="#" target="_blank" rel="noopener" class="btn btn-outline">Buka Info Pendaftaran</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL BUAT TIM ==================== -->
+  <div id="teamModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'teamModal')">
+    <div class="modal-box" style="max-width: 500px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="font-size:18px; font-weight:800;">Buat Postingan Cari Partner Tim</h3>
+        <button type="button" class="btn btn-ghost" onclick="closeModal('teamModal')">✕</button>
+      </div>
+      <form onsubmit="submitNewTeam(event)">
+        <div class="form-group">
+          <label for="teamCompSelect">Pilih Lomba</label>
+          <select id="teamCompSelect" class="input" required></select>
+        </div>
+        <div class="form-group">
+          <label for="teamRoleNeeded">Role yang Dicari</label>
+          <input id="teamRoleNeeded" class="input" type="text" placeholder="contoh: UI/UX Designer & Pitch Deck" required />
+        </div>
+        <div class="form-group">
+          <label for="teamSlots">Kebutuhan Anggota</label>
+          <select id="teamSlots" class="input">
+            <option value="1">Butuh 1 orang lagi</option>
+            <option value="2">Butuh 2 orang lagi</option>
+            <option value="3">Butuh 3 orang lagi</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="teamNote">Catatan / Kriteria Singkat</label>
+          <textarea id="teamNote" class="input" rows="3" placeholder="contoh: Domisili Ciputat/online fleksibel, niat gas sampai final..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Posting Pencarian Tim</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer"></div>
+
+  <script>
+    // =========================================================================
+    // OPSIONAL: KONFIGURASI FIREBASE (e-competition-uinjkt)
+    // Jika belum diisi, aplikasi tetap berjalan lancar menggunakan localStorage.
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "e-competition-uinjkt.firebaseapp.com",
+      projectId: "e-competition-uinjkt"
+    };
+
+    const STORAGE_KEYS = {
+      USER: "esemesta_user_v12",
+      COMPS: "esemesta_comps_v12",
+      TEAMS: "esemesta_teams_v12",
+      NOTIFS: "esemesta_notifs_v12"
+    };
+
+    // Data awal lomba menggunakan poster asli di folder posters/ (plus fallback)
+    const DEFAULT_COMPETITIONS = [
+      {
+        id: "comp-ionic-2026",
+        title: "IONIC 2026",
+        org: "HIMSI & FST UIN Jakarta",
+        category: "IT & Digital",
+        deadline: "2026-12-28",
+        scale: "Nasional",
+        poster: "posters/Ionic 2026.png",
+        fallbacks: "Ionic 2026.png|posters/ionic 2026.png|posters/ionic.png|posters/Ionic 2026.jpg",
+        link: "https://instagram.com",
+        desc: "Information Technology and Innovation Competition 2026. Cabang UI/UX Design, Business Plan IT, dan Web Development untuk mahasiswa aktif."
+      },
+      {
+        id: "comp-agrifest-2026",
+        title: "Agrifest 2026",
+        org: "HMPS Agribisnis FST UIN Jakarta",
+        category: "Sains & Pertanian",
+        deadline: "2026-12-22",
+        scale: "Nasional",
+        poster: "posters/Agrifest 2026.png",
+        fallbacks: "Agrifest 2026.png|posters/agrifest 2026.png|posters/agrifest.png|posters/Agrifest 2026.jpg",
+        link: "https://instagram.com",
+        desc: "Kompetisi inovasi pangan, esai ilmiah, dan business model canvas agribisnis berkelanjutan tingkat mahasiswa."
+      },
+      {
+        id: "comp-arkavidia-11",
+        title: "Arkavidia 11.0",
+        org: "HMIF ITB",
+        category: "IT & Digital",
+        deadline: "2027-01-15",
+        scale: "Nasional",
+        poster: "posters/Arkavidia.png",
+        fallbacks: "Arkavidia.png|posters/arkavidia.png|posters/Arkavidia 11.0.png|posters/Arkavidia.jpg",
+        link: "https://arkavidia.com",
+        desc: "Ajang bergengsi Competitive Programming, Datavidia, UXvidia, dan Hackvidia bagi mahasiswa informatika & sistem informasi."
+      },
+      {
+        id: "comp-uinic-8",
+        title: "UINIC 8.0",
+        org: "UIN Syarif Hidayatullah Jakarta",
+        category: "Bisnis & Essay",
+        deadline: "2027-01-10",
+        scale: "Nasional",
+        poster: "posters/uinic 8.png",
+        fallbacks: "uinic 8.png|posters/UINIC 8.png|posters/uinic.png|posters/uinic 8.jpg",
+        link: "https://instagram.com",
+        desc: "UIN Innovation Competition 8.0 menghadirkan lomba karya tulis ilmiah, bisnis digital, dan poster edukasi untuk mahasiswa lintas prodi."
+      }
+    ];
+
+    const DEFAULT_TEAMS = [
+      {
+        id: "team-1",
+        compId: "comp-ionic-2026",
+        compTitle: "IONIC 2026",
+        leader: "Miftahurrahman",
+        semester: "Semester 3 · Sistem Informasi",
+        roleNeeded: "UI/UX Designer (Figma)",
+        slotsLeft: 1,
+        note: "Sudah ada hipotesis & alur produk, butuh 1 orang yang jago prototyping di Figma biar gas submit.",
+        joined: false
+      },
+      {
+        id: "team-2",
+        compId: "comp-arkavidia-11",
+        compTitle: "Arkavidia 11.0",
+        leader: "Luthfia Zahra",
+        semester: "Semester 3 · Sistem Informasi",
+        roleNeeded: "Frontend / Research UXvidia",
+        slotsLeft: 2,
+        note: "Fokus cabang UXvidia. Cari partner semester 1–5 yang siap diskusi rutin via Discord/kampus.",
+        joined: false
+      },
+      {
+        id: "team-3",
+        compId: "comp-uinic-8",
+        compTitle: "UINIC 8.0",
+        leader: "Farhan Rafsan",
+        semester: "Semester 3 · Sistem Informasi",
+        roleNeeded: "Business Analyst & Pitch Deck",
+        slotsLeft: 1,
+        note: "Draft proposal udah 50%, cari partner buat bantu finansial proyeksi & slide presentasi.",
+        joined: false
+      }
+    ];
+
+    const DEFAULT_NOTIFS = [
+      {
+        id: "n-1",
+        text: "Selamat datang di e semesta! Cek 4 poster lomba aktif terbaru dan temukan partner timmu.",
+        time: "Baru saja",
+        unread: true
+      }
+    ];
+
+    let state = {
+      loginRole: "mahasiswa",
+      user: null,
+      activeTab: "home",
+      activeCategory: "Semua",
+      competitions: [],
+      teams: [],
+      notifs: [],
+      uploadedPosterDataUrl: ""
+    };
+
+    // ========== IMAGE FALLBACK HANDLER ==========
+    function handleImgFallback(img, fallbackTitle) {
+      const list = (img.dataset.fallbacks || "").split("|").filter(Boolean);
+      if (list.length > 0) {
+        const nextSrc = list.shift();
+        img.dataset.fallbacks = list.join("|");
+        img.src = nextSrc;
+      } else {
+        const parent = img.parentElement;
+        if (!parent) return;
+        if (parent.classList.contains("brand-logo")) {
+          parent.innerHTML = `<span style="font-weight:800;font-size:13px;color:var(--primary);">${fallbackTitle}</span>`;
+        } else {
+          parent.innerHTML = `
+            <div class="poster-fallback">
+              <strong>${escapeHtml(fallbackTitle)}</strong>
+              <small>Pastikan file poster ada di folder <code>posters/</code></small>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ========== INIT & STORAGE ==========
+    function loadData() {
+      try {
+        state.competitions = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMPS)) || DEFAULT_COMPETITIONS;
+        state.teams = JSON.parse(localStorage.getItem(STORAGE_KEYS.TEAMS)) || DEFAULT_TEAMS;
+        state.notifs = JSON.parse(localStorage.getItem(STORAGE_KEYS.NOTIFS)) || DEFAULT_NOTIFS;
+        state.user = JSON.parse(sessionStorage.getItem(STORAGE_KEYS.USER)) || null;
+      } catch (e) {
+        state.competitions = [...DEFAULT_COMPETITIONS];
+        state.teams = [...DEFAULT_TEAMS];
+        state.notifs = [...DEFAULT_NOTIFS];
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEYS.COMPS, JSON.stringify(state.competitions));
+      localStorage.setItem(STORAGE_KEYS.TEAMS, JSON.stringify(state.teams));
+      localStorage.setItem(STORAGE_KEYS.NOTIFS, JSON.stringify(state.notifs));
+    }
+
+    // ========== AUTH FLOW ==========
+    function setLoginRole(role) {
+      state.loginRole = role;
+      document.getElementById("tabMahasiswa").classList.toggle("active", role === "mahasiswa");
+      document.getElementById("tabHmps").classList.toggle("active", role === "hmps");
+      document.getElementById("semesterGroup").classList.toggle("hidden", role === "hmps");
+      document.getElementById("loginError").classList.add("hidden");
+
+      const identityInput = document.getElementById("loginIdentity");
+      const labelIdentity = document.getElementById("labelIdentity");
+      const hint = document.getElementById("identityHint");
+      const nameInput = document.getElementById("loginName");
+
+      if (role === "hmps") {
+        labelIdentity.textContent = "Email Resmi Himpunan (@gmail.com)";
+        identityInput.placeholder = "contoh: himsi.uinjkt@gmail.com";
+        hint.textContent = "Akun HMPS/Himpunan menggunakan domain @gmail.com.";
+        nameInput.placeholder = "contoh: HIMSI UIN Jakarta";
+      } else {
+        labelIdentity.textContent = "Email SSO UIN / NIM";
+        identityInput.placeholder = "contoh: rangga@mhs.uinjkt.ac.id atau 1251440044";
+        hint.textContent = "Khusus mahasiswa aktif UIN Syarif Hidayatullah Jakarta (Semester 1–5).";
+        nameInput.placeholder = "contoh: Rangga Aditya";
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const identity = document.getElementById("loginIdentity").value.trim();
+      const name = document.getElementById("loginName").value.trim();
+      const semester = document.getElementById("loginSemester").value;
+      const errBox = document.getElementById("loginError");
+      errBox.classList.add("hidden");
+
+      if (state.loginRole === "hmps" && !identity.toLowerCase().endsWith("@gmail.com")) {
+        errBox.textContent = "Akun HMPS wajib menggunakan email @gmail.com.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      if (state.loginRole === "mahasiswa") {
+        const isNim = /^\d{8,14}$/.test(identity);
+        const isUinMail = identity.toLowerCase().includes("uinjkt.ac.id");
+        if (!isNim && !isUinMail) {
+          errBox.textContent = "Gunakan NIM atau email SSO UIN (@mhs.uinjkt.ac.id).";
+          errBox.classList.remove("hidden");
+          return;
+        }
+      }
+
+      state.user = {
+        role: state.loginRole,
+        identity,
+        name,
+        semester: state.loginRole === "mahasiswa" ? `Semester ${semester}` : "Akun HMPS"
+      };
+      sessionStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(state.user));
+      enterApp();
+    }
+
+    function quickDemoLogin() {
+      state.user = {
+        role: "mahasiswa",
+        identity: "1251440044",
+        name: "Rangga Aditya",
+        semester: "Semester 3"
+      };
+      sessionStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(state.user));
+      enterApp();
+    }
+
+    function logout() {
+      sessionStorage.removeItem(STORAGE_KEYS.USER);
+      state.user = null;
+      document.getElementById("profileDropdown").classList.add("hidden");
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("authView").classList.remove("hidden");
+    }
+
+    function enterApp() {
+      document.getElementById("authView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+
+      const initials = state.user.name
+        .split(" ")
+        .map((w) => w[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+
+      document.getElementById("userAvatar").textContent = initials || "US";
+      document.getElementById("userNameText").textContent = state.user.name;
+      document.getElementById("userRoleText").textContent = state.user.semester;
+      document.getElementById("dropName").textContent = state.user.name;
+      document.getElementById("dropEmail").textContent = state.user.identity;
+
+      const isHmps = state.user.role === "hmps";
+      document.getElementById("navUploadDesktop").classList.toggle("hidden", !isHmps);
+      document.getElementById("navUploadMobile").classList.toggle("hidden", !isHmps);
+      document.getElementById("heroUploadBtn").classList.toggle("hidden", !isHmps);
+
+      switchTab("home");
+      renderAll();
+    }
+
+    // ========== NAVIGATION ==========
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.getElementById("tabHome").classList.toggle("hidden", tab !== "home");
+      document.getElementById("tabTeams").classList.toggle("hidden", tab !== "teams");
+      document.getElementById("tabUpload").classList.toggle("hidden", tab !== "upload");
+
+      document.querySelectorAll("[data-nav]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.nav === tab);
+      });
+
+      if (tab === "upload") goUploadStep(1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ========== RENDERING ==========
+    function renderAll() {
+      updateKpis();
+      renderCategories();
+      renderCompetitions();
+      renderTeamDropdowns();
+      renderTeams();
+      renderNotifs();
+    }
+
+    function updateKpis() {
+      document.getElementById("kpiCompCount").textContent = state.competitions.length;
+      const openTeams = state.teams.filter((t) => t.slotsLeft > 0).length;
+      document.getElementById("kpiTeamCount").textContent = openTeams;
+    }
+
+    function renderCategories() {
+      const cats = ["Semua", ...new Set(state.competitions.map((c) => c.category))];
+      const wrap = document.getElementById("categoryChips");
+      wrap.innerHTML = cats
+        .map(
+          (cat) => `
+          <button type="button" class="chip ${state.activeCategory === cat ? "active" : ""}" onclick="setCategory('${escapeHtml(cat)}')">
+            ${escapeHtml(cat)}
+          </button>`
+        )
+        .join("");
+    }
+
+    function setCategory(cat) {
+      state.activeCategory = cat;
+      renderCategories();
+      renderCompetitions();
+    }
+
+    function formatDateIndo(dateStr) {
+      if (!dateStr) return "-";
+      const d = new Date(dateStr + "T00:00:00");
+      if (isNaN(d)) return dateStr;
+      return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    function renderCompetitions() {
+      const query = (document.getElementById("searchComp").value || "").toLowerCase();
+      const filtered = state.competitions.filter((c) => {
+        const matchCat = state.activeCategory === "Semua" || c.category === state.activeCategory;
+        const matchQuery =
+          c.title.toLowerCase().includes(query) ||
+          c.org.toLowerCase().includes(query) ||
+          c.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      const grid = document.getElementById("compGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">Belum ada lomba yang cocok dengan pencarianmu.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (c) => `
+          <article class="comp-card">
+            <div class="poster-wrap" onclick="openDetailModal('${c.id}')">
+              <img
+                src="${escapeHtml(c.poster)}"
+                alt="Poster ${escapeHtml(c.title)}"
+                data-fallbacks="${escapeHtml(c.fallbacks || "")}"
+                onerror="handleImgFallback(this, '${escapeHtml(c.title)}')"
+                loading="lazy"
+              />
+              <span class="poster-tag">${escapeHtml(c.category)}</span>
+            </div>
+            <div class="comp-body">
+              <div class="comp-org">${escapeHtml(c.org)}</div>
+              <h3 class="comp-title">${escapeHtml(c.title)}</h3>
+              <div class="comp-meta">
+                <span>📅 Batas daftar: <strong>${formatDateIndo(c.deadline)}</strong></span>
+                <span>🎓 Target: Mahasiswa Sem. 1–5</span>
+              </div>
+              <div class="comp-actions">
+                <button type="button" class="btn btn-outline" style="padding:8px 10px; font-size:13px;" onclick="openDetailModal('${c.id}')">Detail Poster</button>
+                <button type="button" class="btn btn-primary" style="padding:8px 10px; font-size:13px;" onclick="jumpToCompTeams('${c.id}')">Cari Tim</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function openDetailModal(compId) {
+      const c = state.competitions.find((x) => x.id === compId);
+      if (!c) return;
+
+      document.getElementById("detailBadge").textContent = c.category;
+      document.getElementById("detailOrg").textContent = c.org;
+      document.getElementById("detailTitle").textContent = c.title;
+      document.getElementById("detailDesc").textContent = c.desc;
+      document.getElementById("detailDeadline").textContent = formatDateIndo(c.deadline);
+      document.getElementById("detailScale").textContent = c.scale || "Nasional";
+
+      const linkEl = document.getElementById("detailRegisterLink");
+      linkEl.href = c.link || "#";
+
+      document.getElementById("detailPosterWrap").innerHTML = `
+        <img
+          src="${escapeHtml(c.poster)}"
+          alt="Poster ${escapeHtml(c.title)}"
+          data-fallbacks="${escapeHtml(c.fallbacks || "")}"
+          onerror="handleImgFallback(this, '${escapeHtml(c.title)}')"
+        />
+      `;
+
+      document.getElementById("detailFindTeamBtn").onclick = () => {
+        closeModal("detailModal");
+        jumpToCompTeams(c.id);
+      };
+
+      document.getElementById("detailModal").classList.remove("hidden");
+    }
+
+    function jumpToCompTeams(compId) {
+      switchTab("teams");
+      const filterSelect = document.getElementById("filterTeamComp");
+      filterSelect.value = compId;
+      renderTeams();
+    }
+
+    // ========== TEAM MATCHING ==========
+    function renderTeamDropdowns() {
+      const filterEl = document.getElementById("filterTeamComp");
+      const modalEl = document.getElementById("teamCompSelect");
+      const prevVal = filterEl.value || "ALL";
+
+      filterEl.innerHTML =
+        `<option value="ALL">Semua Lomba</option>` +
+        state.competitions.map((c) => `<option value="${c.id}">${escapeHtml(c.title)}</option>`).join("");
+      filterEl.value = prevVal;
+
+      modalEl.innerHTML = state.competitions
+        .map((c) => `<option value="${c.id}">${escapeHtml(c.title)}</option>`)
+        .join("");
+    }
+
+    function renderTeams() {
+      const selectedComp = document.getElementById("filterTeamComp").value;
+      const list = state.teams.filter((t) => selectedComp === "ALL" || t.compId === selectedComp);
+      const grid = document.getElementById("teamGrid");
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1; background:#fff; border:1px solid var(--border); border-radius:16px; padding:32px; text-align:center;">
+            <p style="color:var(--text-muted); margin-bottom:12px;">Belum ada tim yang buka rekrutmen untuk lomba ini.</p>
+            <button type="button" class="btn btn-primary" onclick="openTeamModal()">Jadi yang Pertama Buat Tim</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map(
+          (t) => `
+          <div class="team-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="badge badge-blue">${escapeHtml(t.compTitle)}</span>
+              <span class="badge ${t.slotsLeft > 0 ? "badge-teal" : "badge-amber"}">
+                ${t.slotsLeft > 0 ? `Butuh ${t.slotsLeft} orang` : "Slot Penuh"}
+              </span>
+            </div>
+            <div>
+              <h3 style="font-size:16px; font-weight:800;">Dicari: ${escapeHtml(t.roleNeeded)}</h3>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Ketua: ${escapeHtml(t.leader)} (${escapeHtml(t.semester)})</div>
+            </div>
+            <p style="font-size:13px; color:var(--text-muted);">${escapeHtml(t.note)}</p>
+            <div style="margin-top:auto; padding-top:8px;">
+              ${
+                t.joined
+                  ? `<button type="button" class="btn btn-outline btn-block" disabled style="color:var(--success); border-color:#bbf7d0; background:#f0fdf4;">✓ Permintaan Gabung Terkirim</button>`
+                  : `<button type="button" class="btn btn-primary btn-block" ${t.slotsLeft <= 0 ? "disabled" : ""} onclick="joinTeam('${t.id}')">Ajukan Gabung Tim</button>`
+              }
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function openTeamModal() {
+      renderTeamDropdowns();
+      document.getElementById("teamModal").classList.remove("hidden");
+    }
+
+    function submitNewTeam(e) {
+      e.preventDefault();
+      const compId = document.getElementById("teamCompSelect").value;
+      const comp = state.competitions.find((c) => c.id === compId);
+      const roleNeeded = document.getElementById("teamRoleNeeded").value.trim();
+      const slotsLeft = parseInt(document.getElementById("teamSlots").value, 10);
+      const note = document.getElementById("teamNote").value.trim();
+
+      state.teams.unshift({
+        id: "team-" + Date.now(),
+        compId,
+        compTitle: comp ? comp.title : "Lomba UIN",
+        leader: state.user.name,
+        semester: state.user.semester,
+        roleNeeded,
+        slotsLeft,
+        note,
+        joined: false
+      });
+
+      addNotif(`Postingan cari tim untuk ${comp ? comp.title : "lomba"} berhasil ditayangkan.`);
+      saveData();
+      closeModal("teamModal");
+      e.target.reset();
+      renderAll();
+      showToast("Postingan cari tim berhasil dipublikasikan!");
+    }
+
+    function joinTeam(teamId) {
+      const team = state.teams.find((t) => t.id === teamId);
+      if (!team || team.joined || team.slotsLeft <= 0) return;
+
+      team.joined = true;
+      team.slotsLeft = Math.max(0, team.slotsLeft - 1);
+      addNotif(`Kamu mengajukan gabung ke tim ${team.leader} (${team.compTitle}) sebagai ${team.roleNeeded}.`);
+      saveData();
+      renderAll();
+      showToast(`Permintaan gabung ke tim ${team.leader} terkirim!`);
+    }
+
+    // ========== HMPS 2-STEP COMPETITION UPLOAD ==========
+    function toggleCustomCategory() {
+      const val = document.getElementById("compCatSelect").value;
+      document.getElementById("customCatGroup").classList.toggle("hidden", val !== "CUSTOM");
+    }
+
+    function goUploadStep(step) {
+      if (step === 2) {
+        const title = document.getElementById("compTitleInput").value.trim();
+        const org = document.getElementById("compOrgInput").value.trim();
+        const deadline = document.getElementById("compDeadlineInput").value;
+        const desc = document.getElementById("compDescInput").value.trim();
+        if (!title || !org || !deadline || !desc) {
+          showToast("Lengkapi info lomba di Langkah 1 dulu ya.");
+          return;
+        }
+      }
+
+      document.getElementById("uploadStep1").classList.toggle("hidden", step !== 1);
+      document.getElementById("uploadStep2").classList.toggle("hidden", step !== 2);
+      document.getElementById("stepPill1").classList.toggle("active", step === 1);
+      document.getElementById("stepPill2").classList.toggle("active", step === 2);
+    }
+
+    function handlePosterFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.uploadedPosterDataUrl = ev.target.result;
+        showPosterPreview(state.uploadedPosterDataUrl);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewPosterUrl(url) {
+      if (url.trim()) {
+        state.uploadedPosterDataUrl = "";
+        showPosterPreview(url.trim());
+      }
+    }
+
+    function showPosterPreview(src) {
+      const img = document.getElementById("posterPreviewImg");
+      const empty = document.getElementById("posterPreviewEmpty");
+      img.src = src;
+      img.classList.remove("hidden");
+      empty.classList.add("hidden");
+    }
+
+    function submitNewCompetition(e) {
+      e.preventDefault();
+      const title = document.getElementById("compTitleInput").value.trim();
